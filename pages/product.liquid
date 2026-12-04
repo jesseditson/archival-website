@@ -57,21 +57,21 @@
 
   <div class="pdp-info">
     {%- if site.show_numbers != false %}
-    <p class="pdp-num" data-reveal="0" aria-hidden="true">{{ number | prepend: "0" | slice: -2, 2 }}</p>
+    <p class="pdp-num" data-reveal style="--n: 0" aria-hidden="true">{{ number | prepend: "0" | slice: -2, 2 }}</p>
     {%- endif %}
-    <h1 class="pdp-name" data-reveal="1">{{ product.name | escape }}</h1>
-    <p class="pdp-meta" data-reveal="2">
+    <h1 class="pdp-name" data-reveal style="--n: 1">{{ product.name | escape }}</h1>
+    <p class="pdp-meta" data-reveal style="--n: 2">
       {%- if product.subtitle != blank %}<span class="pdp-sub">{{ product.subtitle | escape }}</span> {% endif -%}
       <span class="pdp-meta-price">{% include 'product-price' %}</span>
       {%- if product.was_price != blank %} <s class="pdp-was">{{ product.was_price | escape }}</s>{% endif -%}
     </p>
     {%- if product.description != blank %}
-    <div class="pdp-desc markdown" data-reveal="3">{{ product.description }}</div>
+    <div class="pdp-desc markdown" data-reveal style="--n: 3">{{ product.description }}</div>
     {%- endif %}
-    <a class="pdp-back" href="/" data-reveal="4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All products</a>
+    <a class="pdp-back" href="/" data-reveal style="--n: 4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All products</a>
   </div>
 
-  <div class="pdp-buy" data-reveal="5">
+  <div class="pdp-buy" data-reveal style="--n: 5">
     <fieldset class="pdp-options"{% if product.option.size < 2 %} hidden{% endif %}>
       <legend{% if product.option_label == blank %} class="visually-hidden"{% endif %}>{{ product.option_label | default: "Options" | escape }}</legend>
       {%- for option in product.option %}

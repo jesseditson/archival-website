@@ -680,7 +680,7 @@ body:has(.pdp) .site-footer {
   font-size: clamp(7rem, 14vw, 12rem);
   font-weight: 900;
   line-height: 1;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 0.125rem currentColor;
 }
 
@@ -1262,6 +1262,66 @@ body:has(.pdp) .site-footer {
     min-width: 0;
     flex: 1;
     max-width: 14rem;
+  }
+}
+
+/* ---------------------------------------------------------------- Motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A column grows into its product page, and back. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 480ms;
+    animation-timing-function: var(--ease);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+  }
+
+  /* The product's details arrive one after another. */
+  [data-reveal] {
+    animation: reveal 520ms var(--ease) both;
+    animation-delay: calc(var(--n, 0) * 90ms + 140ms);
+  }
+
+  /* The row comes in left to right on a fresh load, not on the way back. */
+  .col {
+    animation: rise 620ms var(--ease) both;
+    animation-delay: calc(min(var(--i, 0), 8) * 60ms);
+  }
+
+  :root:active-view-transition .col {
+    animation: none;
+  }
+
+  .pdp-photo[data-cutout="false"] .pdp-main {
+    animation: straighten 700ms var(--ease) 120ms both;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes straighten {
+  from {
+    rotate: -7deg;
+    transform: translateY(1.5rem);
   }
 }
 

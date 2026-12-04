@@ -148,7 +148,6 @@ function fitWord(): void {
   const word = document.querySelector<HTMLElement>(".pdp-word");
   const wrap = word?.parentElement;
   if (!word || !wrap) return;
-  const pdp = word.closest<HTMLElement>(".pdp");
   const fit = () => {
     word.style.removeProperty("font-size");
     const style = getComputedStyle(wrap);
@@ -159,7 +158,6 @@ function fitWord(): void {
     if (widest > room && room > 0) {
       word.style.fontSize = `${(parseFloat(getComputedStyle(word).fontSize) * room) / widest * 0.98}px`;
     }
-    pdp?.style.setProperty("--word-size", getComputedStyle(word).fontSize);
   };
   let lastWidth = -1;
   const refit = () => {

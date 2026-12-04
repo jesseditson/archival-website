@@ -922,8 +922,8 @@ body:has(.pdp) .site-footer {
   display: grid;
   place-items: center;
   align-self: start;
-  /* The arch tucks into the bottom of the giant word (shop.ts shares its size). */
-  margin: calc(var(--word-size, 8rem) * -0.3) 0 0;
+  /* The arch sits just below the giant word, never over it. */
+  margin: clamp(1rem, 2svh, 2.5rem) 0 0;
   min-height: 0;
 }
 
@@ -1232,7 +1232,7 @@ body:has(.pdp) .site-footer {
   }
 
   .pdp-photo {
-    margin-top: -1.5rem;
+    margin-top: 1rem;
   }
 
   .pdp-main,

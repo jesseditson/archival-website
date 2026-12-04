@@ -1185,7 +1185,8 @@ body:has(.pdp) .site-footer {
   height: 1.25rem;
 }
 
-@media (max-width: 63.99rem) and (min-width: 48rem) {
+/* Side by side only when the window is wider than it is tall. */
+@media (max-width: 63.99rem) and (min-width: 48rem) and (min-aspect-ratio: 1/1) {
   .pdp {
     grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.3fr);
     grid-template-areas:
@@ -1194,15 +1195,29 @@ body:has(.pdp) .site-footer {
       "thumbs thumbs"
       "buy buy";
     grid-template-rows: auto minmax(0, 1fr) auto auto;
+    /* clip, not hidden: hidden would make the page the sticky buy row's scroller. */
+    overflow: clip;
   }
 
   .pdp-thumbs {
     justify-self: center;
     padding-top: 1rem;
   }
+
+  /* Short windows in this range would push the buy row below the fold. */
+  .pdp-buy {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 0 calc(-1 * clamp(1.25rem, 3vw, 2.75rem));
+    padding: 0.875rem clamp(1.25rem, 3vw, 2.75rem);
+    background: var(--c);
+    box-shadow: 0 -0.0625rem 0 color-mix(in srgb, currentColor 18%, transparent);
+  }
 }
 
-@media (max-width: 47.99rem) {
+/* Phones, and any window taller than it is wide, stack the product page. */
+@media (max-width: 47.99rem), (max-aspect-ratio: 1/1) {
   .pdp {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
@@ -1230,7 +1245,7 @@ body:has(.pdp) .site-footer {
   }
 
   .pdp-word {
-    font-size: clamp(1.5rem, calc(100cqi / (var(--longest) * 0.7)), 9rem);
+    font-size: clamp(1.5rem, min(calc(100cqi / (var(--longest) * 0.7)), 30svh), 40rem);
   }
 
   .pdp-photo {

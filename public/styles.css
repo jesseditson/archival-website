@@ -75,6 +75,19 @@ html {
   scroll-padding-bottom: 7rem;
 }
 
+/* On very wide screens the whole interface steps up, since every size is in rem. */
+@media (min-width: 120rem) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 160rem) {
+  html {
+    font-size: 125%;
+  }
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -888,7 +901,8 @@ body:has(.pdp) .site-footer {
 
 .pdp-word {
   margin: 0;
-  font-size: clamp(2rem, calc(100cqi / (var(--longest) * 0.7)), 17rem);
+  /* Fits the longest word to the width, and grows with the screen height on big screens. */
+  font-size: clamp(2rem, min(calc(100cqi / (var(--longest) * 0.7)), 30svh), 40rem);
   font-weight: 850;
   letter-spacing: -0.045em;
   line-height: 0.86;
@@ -907,14 +921,15 @@ body:has(.pdp) .site-footer {
   z-index: 1;
   display: grid;
   place-items: center;
-  align-self: center;
-  margin: clamp(-9rem, -9vw, -2.5rem) 0 0;
+  align-self: start;
+  /* The arch tucks into the bottom of the giant word (shop.ts shares its size). */
+  margin: calc(var(--word-size, 8rem) * -0.3) 0 0;
   min-height: 0;
 }
 
 .pdp-main {
   display: block;
-  height: min(60svh, 36rem);
+  height: min(52svh, 64rem);
   width: auto;
   box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.22);
 }
@@ -922,7 +937,7 @@ body:has(.pdp) .site-footer {
 .pdp-initial {
   display: grid;
   place-items: center;
-  height: min(60svh, 36rem);
+  height: min(52svh, 64rem);
   border: 0.125rem solid color-mix(in srgb, currentColor 40%, transparent);
   font-size: clamp(8rem, 16vw, 14rem);
   font-weight: 900;

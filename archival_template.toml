@@ -29,7 +29,7 @@ The site object:
 Each product (objects/product/<slug>.toml):
 - order: its place in the row, starting at 1.
 - name: the product's name, e.g. "Speckled Mug".
-- display_word: one or two short words set huge behind the photo, usually the most distinctive word of the name, e.g. "Speckled".
+- display_word: one or two short words set huge behind the photo, with the full name shown smaller below. Use the word that sets this product apart from the others: its color, variety, finish or nickname, e.g. "Speckled" for "Speckled Mug" or "Tangerine" for "Tangerine Hoodie". Never the category or plant name alone ("Mug", "Aloe"), and never the whole name.
 - subtitle: a short line about material or format, e.g. "Stoneware, 12 oz".
 - color: the product's page color as "#rrggbb". Give every product a different color that suits it; vary them across hue and lightness. Text turns white or black on its own to stay readable.
 - photo is an image: leave it for the owner. Any photo works; it is cropped to a tall arch, so the product should sit near the middle.

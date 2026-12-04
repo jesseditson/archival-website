@@ -76,13 +76,13 @@ html {
 }
 
 /* On very wide screens the whole interface steps up, since every size is in rem. */
-@media (min-width: 120rem) {
+@media (min-width: 120rem) and (min-height: 56rem) {
   html {
     font-size: 112.5%;
   }
 }
 
-@media (min-width: 160rem) {
+@media (min-width: 160rem) and (min-height: 70rem) {
   html {
     font-size: 125%;
   }
@@ -922,6 +922,8 @@ body:has(.pdp) .site-footer {
   display: grid;
   place-items: center;
   align-self: start;
+  /* A size container, so the arch's height can also be held to its column's width. */
+  container-type: inline-size;
   /* The arch sits just below the giant word, never over it. */
   margin: clamp(1rem, 2svh, 2.5rem) 0 0;
   min-height: 0;
@@ -929,7 +931,7 @@ body:has(.pdp) .site-footer {
 
 .pdp-main {
   display: block;
-  height: min(52svh, 64rem);
+  height: min(52svh, 64rem, 125cqi);
   width: auto;
   box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.22);
 }
@@ -937,7 +939,7 @@ body:has(.pdp) .site-footer {
 .pdp-initial {
   display: grid;
   place-items: center;
-  height: min(52svh, 64rem);
+  height: min(52svh, 64rem, 125cqi);
   border: 0.125rem solid color-mix(in srgb, currentColor 40%, transparent);
   font-size: clamp(8rem, 16vw, 14rem);
   font-weight: 900;
@@ -1237,7 +1239,7 @@ body:has(.pdp) .site-footer {
 
   .pdp-main,
   .pdp-initial {
-    height: min(52svh, calc((100vw - 2.5rem) * 1.25));
+    height: min(52svh, 125cqi);
   }
 
   .pdp-thumbs {

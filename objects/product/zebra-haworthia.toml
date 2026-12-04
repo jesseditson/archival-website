@@ -1,0 +1,39 @@
+order = 1
+name = "Zebra Haworthia"
+display_word = "Zebra"
+subtitle = "Matte black ceramic pot"
+color = "#ec6a9c"
+cutout = true
+option_label = "Pot"
+description = """
+Stiff, upright leaves banded in white, in a round pot that sits well on a desk.
+
+- Bright light, no harsh afternoon sun
+- Water every two to three weeks
+- Grows slowly and stays small
+"""
+
+[photo]
+display_type = "image"
+filename = "zebra-haworthia.webp"
+sha = "568279e9d805ea9ccb695ff9b3609dff4917d301e4b308644e7353637338e48e"
+mime = "image/webp"
+description = "A zebra haworthia with white-striped leaves in a round matte black pot"
+
+[[option]]
+name = "Small"
+variant_id = "demo-zebra-small"
+price = "$18"
+
+[[option]]
+name = "Large"
+variant_id = "demo-zebra-large"
+price = "$28"
+
+[[image]]
+[image.image]
+display_type = "image"
+filename = "zebra-haworthia-desk.jpg"
+sha = "89913c1b624acefd52c65ea12296eb23cad84a4252b0ca6f16a8d97785c1a3db"
+mime = "image/jpeg"
+description = "The zebra haworthia on a wooden table in a bright office"

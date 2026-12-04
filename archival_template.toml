@@ -1,22 +1,47 @@
 #:schema https://archival.dev/schemas/archival_template.schema.json
-# Shown in the editor's template picker.
-name = ""
-# One line for the gallery card, roughly ten to fifteen words.
-tagline = ""
-# The describe box on the confirm screen: its heading ("Tell us about your
-# band"), an example answer for its placeholder, and the files worth dropping
-# on it ("Drop band photos, album art, a few tracks"). Empty is generic copy.
-describe_title = ""
-describe_placeholder = ""
-describe_files = ""
-# The template info modal's body: what this template is and what it contains.
+name = "Swatch"
+tagline = "A small online shop where every product gets its own color and a page of its own."
+describe_title = "Tell us about your shop"
+describe_placeholder = "We sell five hand-thrown mugs and a teapot, glazed in small batches in our studio in Asheville."
+describe_files = "Drop product photos, ideally on a plain or transparent background"
 description = """
+Swatch is a shop for someone with a short line of products: a maker, a small label, a studio selling four to twelve things. The home page is a single row of products. Each one has its own color, and hovering it floods its column with that color. Clicking a product grows its column into a full page in the same color, with the product's name set enormous behind the photo, its details arriving one after another, size or edition buttons, a quantity, and an Add to bag button that throws a small copy of the photo into the bag.
+
+Photos with a transparent background float over the color with a soft shadow. Ordinary photos sit in a rounded frame instead, so any product shot works. Each product can have extra photos to switch between.
+
+Swatch sells through the payment account you connect in the editor (Stripe or Square), with a bag and a checkout page your provider hosts. Prices come from your account. Until an account is connected, the shop shows your own price text and "Coming soon" instead of the bag, so you can build it first and open it when you're ready.
 """
-# The prompt that drives content generation. Describe when to pick this
-# template and what every field holds. Update it whenever the schema changes.
 context = """
+Swatch is for a shop that sells a short line of physical products, four to twelve of them: ceramics, plants, prints, candles, small-batch clothing, a coffee roaster's bags. Pick it when the person sells a few things they are proud of and wants each one shown off, not a big catalog with categories.
+
+The site object:
+- name: the shop's name, short. It runs vertically down the left edge of every page.
+- description: one sentence about what the shop sells. The default meta description.
+- intro: an optional short line above the row of products on the home page, e.g. "Five slow-growing plants, potted by hand."
+- color: the shop's own color as "#rrggbb", used for the bag count and the 404 page. A deep color suits most shops.
+- show_numbers (boolean): shows 01, 02, 03 beside each product. Default true.
+- collect_shipping (boolean): true when products are shipped, so checkout asks for an address. false for digital goods or pickup.
+- [[ship_to]] child entries with country (two-letter code such as "US") for the countries the shop ships to. Leave empty to ship anywhere.
+- bag_note: an optional line under the bag's subtotal, e.g. "Ships in 2 to 3 days."
+- [[link]] child entries with label and url for footer links (Instagram, an email as "mailto:...", a shipping policy page).
+- og_image and favicon are images. Leave them for the owner.
+
+Each product (objects/product/<slug>.toml):
+- order: its place in the row, starting at 1.
+- name: the product's name, e.g. "Speckled Mug".
+- display_word: one or two short words set huge behind the photo, usually the most distinctive word of the name, e.g. "Speckled".
+- subtitle: a short line about material or format, e.g. "Stoneware, 12 oz".
+- color: the product's page color as "#rrggbb". Give every product a different color that suits it; vary them across hue and lightness. Text turns white or black on its own to stay readable.
+- photo is an image: leave it for the owner. cutout (boolean): true only when the photo has a transparent background; false otherwise. Default to false.
+- was_price: optional struck-through earlier price as text, e.g. "$52". Usually blank.
+- description: markdown, one short paragraph and an optional short list of details or care notes.
+- option_label: what the options are, e.g. "Size", "Pot" or "Edition". Blank when there is only one option.
+- [[option]] child entries, one per way the product is sold, each with name (e.g. "S", "Large", "Set of three"), price as display text (e.g. "$28"), and variant_id. Always leave variant_id blank: the owner pastes each id from their payment provider after connecting it. Most products have one to four options.
+- [[image]] child entries hold extra photos for the switcher. Leave them for the owner.
+
+Write four to eight products in the shop's voice.
 """
-tags = []
-tlds = []
+tags = ["shop", "store", "ecommerce", "products", "maker", "small business", "payments", "cart"]
+tlds = ["shop", "store", "com", "co"]
 # Value paths kept when a site is generated, instead of stripped as examples.
 keep_objects = []

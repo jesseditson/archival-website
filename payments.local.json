@@ -6,50 +6,80 @@
   "catalog": {
     "items": [
       {
-        "id": "demo-fern",
-        "name": "Boston Fern",
+        "id": "demo-zebra-haworthia",
+        "name": "Zebra Haworthia",
         "variants": [
           {
-            "id": "demo-fern-small",
+            "id": "demo-zebra-small",
             "name": "Small",
+            "amount": 1800,
+            "currency": "usd"
+          },
+          {
+            "id": "demo-zebra-large",
+            "name": "Large",
+            "amount": 2800,
+            "currency": "usd"
+          }
+        ]
+      },
+      {
+        "id": "demo-aloe-in-glass",
+        "name": "Aloe in Glass",
+        "variants": [
+          {
+            "id": "demo-aloe-glass",
+            "name": "One size",
             "amount": 2400,
             "currency": "usd"
+          }
+        ]
+      },
+      {
+        "id": "demo-haworthia-pair",
+        "name": "Haworthia Pair",
+        "variants": [
+          {
+            "id": "demo-haworthia-pair",
+            "name": "Pair",
+            "amount": 4400,
+            "currency": "usd"
+          }
+        ]
+      },
+      {
+        "id": "demo-star-aloe",
+        "name": "Star Aloe",
+        "variants": [
+          {
+            "id": "demo-star-small",
+            "name": "Small",
+            "amount": 2200,
+            "currency": "usd"
           },
           {
-            "id": "demo-fern-large",
-            "name": "Large",
-            "amount": 3800,
-            "currency": "usd"
-          }
-        ]
-      },
-      {
-        "id": "demo-snake",
-        "name": "Snake Plant",
-        "variants": [
-          {
-            "id": "demo-snake-medium",
+            "id": "demo-star-medium",
             "name": "Medium",
-            "amount": 3400,
+            "amount": 3000,
             "currency": "usd"
           }
         ]
       },
       {
-        "id": "demo-yen",
-        "name": "Yen test",
+        "id": "demo-moon-cactus",
+        "name": "Pink Moon Cactus",
         "variants": [
           {
-            "id": "demo-yen-one",
+            "id": "demo-moon-one",
             "name": "One",
             "amount": 1200,
-            "currency": "jpy"
+            "currency": "usd"
           },
           {
-            "id": "demo-chf-one",
-            "name": "Two",
-            "amount": 1250,
-            "currency": "chf"
+            "id": "demo-moon-three",
+            "name": "Set of three",
+            "amount": 3200,
+            "currency": "usd"
           }
         ]
       }

@@ -1,0 +1,38 @@
+order = 5
+name = "Pink Moon Cactus"
+display_word = "Moon"
+subtitle = "Grafted cactus, white pot"
+color = "#f3e3a0"
+cutout = false
+option_label = "Pot"
+description = """
+A bright grafted cactus, in a pot small enough for any shelf. The set of three comes in mixed colors.
+
+- Bright light, a little shade at midday
+- Water lightly every week in summer, every month in winter
+"""
+
+[photo]
+display_type = "image"
+filename = "moon-cactus.jpg"
+sha = "4b953fe4cdf525eebc872f5dca5e5eec48ae982b67600975c557a2a75aac5c3d"
+mime = "image/jpeg"
+description = "A pink moon cactus in a small white pot against a white wall"
+
+[[option]]
+name = "One"
+variant_id = "demo-moon-one"
+price = "$12"
+
+[[option]]
+name = "Set of three"
+variant_id = "demo-moon-three"
+price = "$32"
+
+[[image]]
+[image.image]
+display_type = "image"
+filename = "moon-cactus-row.jpg"
+sha = "e5bb4b7b666fd0c5cc0d7034f5abf01fd0e8578882c4ec54bc60c78887a90c50"
+mime = "image/jpeg"
+description = "Moon cacti in five colors, each in a small white pot"

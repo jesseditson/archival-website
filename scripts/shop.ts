@@ -120,8 +120,13 @@ function initThumbs(): void {
 }
 
 function initRow(): void {
-  const row = document.querySelector<HTMLElement>(".row--scroll");
-  if (!row) return;
+  const row = document.querySelector<HTMLElement>(".row");
+  const nav = document.querySelector<HTMLElement>(".row-nav");
+  if (!row || !nav) return;
+  const sync = () => {
+    nav.hidden = row.scrollWidth <= row.clientWidth + 1;
+  };
+  new ResizeObserver(sync).observe(row);
   const step = (direction: number) => {
     const col = row.querySelector<HTMLElement>(".col");
     const width = col?.getBoundingClientRect().width ?? 320;

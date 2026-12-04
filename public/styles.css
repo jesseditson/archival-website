@@ -596,19 +596,14 @@ body:has(.pdp) .site-footer {
 .row {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(17rem, 1fr);
   min-height: max(34rem, calc(100svh - 4.5rem));
   margin: 0;
   padding: 0;
   list-style: none;
   border-top: 0.0625rem solid var(--line);
   border-bottom: 0.0625rem solid var(--line);
-}
-
-.row--scroll {
-  grid-template-columns: none;
-  grid-auto-flow: column;
-  grid-auto-columns: 20rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -680,8 +675,11 @@ body:has(.pdp) .site-footer {
   font-size: clamp(7rem, 14vw, 12rem);
   font-weight: 900;
   line-height: 1;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 0.125rem currentColor;
+  /* Inter's outlines overlap; a stroke under a background-colored fill hides the joins. */
+  -webkit-text-fill-color: var(--paper);
+  -webkit-text-stroke: 0.25rem currentColor;
+  paint-order: stroke fill;
+  transition: -webkit-text-fill-color 250ms var(--ease);
 }
 
 .col-text {
@@ -746,6 +744,11 @@ body:has(.pdp) .site-footer {
     transform: translateY(-0.75rem) scale(1.03);
   }
 
+  .col-link:hover .col-initial,
+  .col-link:focus-visible .col-initial {
+    -webkit-text-fill-color: var(--c);
+  }
+
   .col-link:hover .col-pill,
   .col-link:focus-visible .col-pill {
     background: var(--on);
@@ -754,8 +757,9 @@ body:has(.pdp) .site-footer {
 
   /* While one column is in color, the other names turn to outlines. */
   .row:has(.col-link:hover) .col-link:not(:hover) .col-name {
-    color: transparent;
-    -webkit-text-stroke: 0.0625rem var(--ink);
+    -webkit-text-fill-color: var(--paper);
+    -webkit-text-stroke: 0.125rem var(--ink);
+    paint-order: stroke fill;
   }
 }
 
@@ -763,6 +767,10 @@ body:has(.pdp) .site-footer {
   .col-fill {
     transform: none;
     opacity: 0.2;
+  }
+
+  .col-initial {
+    -webkit-text-fill-color: color-mix(in srgb, var(--c) 20%, var(--paper));
   }
 }
 
@@ -795,8 +803,7 @@ body:has(.pdp) .site-footer {
 }
 
 @media (max-width: 47.99rem) {
-  .row,
-  .row--scroll {
+  .row {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-flow: row;
     grid-auto-columns: auto;
@@ -821,6 +828,10 @@ body:has(.pdp) .site-footer {
   .col-pill {
     background: var(--on);
     color: var(--c);
+  }
+
+  .col-initial {
+    -webkit-text-fill-color: var(--c);
   }
 
   .row-nav {
@@ -863,6 +874,8 @@ body:has(.pdp) .site-footer {
   grid-area: word;
   container-type: inline-size;
   min-width: 0;
+  /* Room for the previous and next arrows in the top right. */
+  padding-right: 6.5rem;
 }
 
 .pdp-word {
@@ -944,8 +957,9 @@ body:has(.pdp) .site-footer {
   font-size: clamp(8rem, 16vw, 14rem);
   font-weight: 900;
   line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 0.125rem var(--on);
+  -webkit-text-fill-color: var(--c);
+  -webkit-text-stroke: 0.25rem var(--on);
+  paint-order: stroke fill;
 }
 
 .pdp-thumbs {
@@ -1216,10 +1230,6 @@ body:has(.pdp) .site-footer {
     overflow: clip;
   }
 
-  .pdp-word-wrap {
-    padding-right: 6.5rem;
-  }
-
   .pdp-photo {
     margin-top: -1.5rem;
   }
@@ -1291,8 +1301,9 @@ body:has(.pdp) .site-footer {
   font-weight: 900;
   letter-spacing: -0.06em;
   line-height: 0.85;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 0.1875rem currentColor;
+  -webkit-text-fill-color: var(--c);
+  -webkit-text-stroke: 0.375rem currentColor;
+  paint-order: stroke fill;
 }
 
 #not-found .not-found-title {

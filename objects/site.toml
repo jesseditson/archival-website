@@ -1,7 +1,7 @@
 name = "Greenhouse Nine"
-description = "Six easy houseplants, potted by hand in colors you will want to keep."
-intro = "Six plants, six pots, all potted by hand."
-color = "#2f6b3a"
+description = "Five slow-growing succulents, potted by hand and shipped in paper."
+intro = "Five slow-growing plants, potted by hand."
+color = "#1f5a3a"
 show_numbers = true
 collect_shipping = true
 bag_note = "Ships in 2 to 3 days, packed in paper."

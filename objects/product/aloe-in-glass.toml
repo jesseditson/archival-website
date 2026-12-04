@@ -1,0 +1,32 @@
+order = 2
+name = "Aloe in Glass"
+display_word = "Aloe"
+subtitle = "Clear glass tumbler"
+color = "#2b4bb5"
+cutout = true
+description = """
+A compact aloe in a clear tumbler, so you can see the soil and know when it is dry.
+
+- Water only when the soil looks pale all the way down
+- Happy on a sunny sill
+"""
+
+[photo]
+display_type = "image"
+filename = "aloe-in-glass.webp"
+sha = "0ae07ca4b98e9ebd1177bc59a63a212cd1362a9f1e0778a1612c19ad30262d22"
+mime = "image/webp"
+description = "A small aloe planted in dark soil in a clear glass tumbler"
+
+[[option]]
+name = "One size"
+variant_id = "demo-aloe-glass"
+price = "$24"
+
+[[image]]
+[image.image]
+display_type = "image"
+filename = "aloe-in-glass-window.jpg"
+sha = "853d40ae338287485761ef05280287b8b9b5bea7941868f029433fff4d7b20b0"
+mime = "image/jpeg"
+description = "The aloe in glass on a dark table by a curtained window"

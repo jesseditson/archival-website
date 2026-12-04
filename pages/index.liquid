@@ -29,7 +29,7 @@
   {%- if site.intro != blank %}
   <p class="home-intro">{{ site.intro | escape }}</p>
   {%- endif %}
-  <ol class="row{% if count > 4 %} row--scroll{% endif %}" id="row" style="--count: {{ count }}" aria-label="Products">
+  <ol class="row" id="row" style="--count: {{ count }}" aria-label="Products">
     {%- for product in objects.product %}
     {%- assign slug = product.path | split: "/" | last %}
     <li class="col on-color" style="--c: {{ product.color | default: '#141414' | escape }}; --i: {{ forloop.index0 }}">
@@ -58,7 +58,7 @@
     {%- endfor %}
   </ol>
   {%- if count > 4 %}
-  <div class="row-nav">
+  <div class="row-nav" hidden>
     <button class="row-prev" type="button" aria-controls="row" aria-label="Previous products"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="row-next" type="button" aria-controls="row" aria-label="Next products"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>

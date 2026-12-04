@@ -1,0 +1,30 @@
+order = 4
+name = "Star Aloe"
+display_word = "Star"
+subtitle = "White glazed pot"
+color = "#a9c2a4"
+cutout = false
+option_label = "Pot"
+description = """
+Speckled leaves that fan out in a star, in a glazed pot that holds water a little longer.
+
+- Bright, indirect light
+- Water when the top inch is dry
+"""
+
+[photo]
+display_type = "image"
+filename = "star-aloe.jpg"
+sha = "2dd4ef016fbaa7078e8f06fc90b3dd8808cd8a834c8314202c823c0b8b56eeae"
+mime = "image/jpeg"
+description = "A star-shaped aloe with white-speckled leaves in a white pot"
+
+[[option]]
+name = "Small"
+variant_id = "demo-star-small"
+price = "$22"
+
+[[option]]
+name = "Medium"
+variant_id = "demo-star-medium"
+price = "$30"

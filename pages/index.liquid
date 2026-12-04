@@ -18,3 +18,8 @@
   <h1>{{ site.name | escape }}</h1>
   {% if site.description != blank %}<p>{{ site.description | escape }}</p>{% endif %}
 </section>
+<ul>
+{% for product in objects.product %}
+  <li>{{ product.name | escape }} {% include 'product-price' %}</li>
+{% endfor %}
+</ul>

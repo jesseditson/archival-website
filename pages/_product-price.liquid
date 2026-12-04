@@ -1,0 +1,28 @@
+{%- comment -%}
+  Prints a product's headline price: the lowest buyable provider price,
+  with "From " when its buyable options differ; otherwise the first
+  option's own text. Arg: product.
+{%- endcomment -%}
+{%- assign pp_min = "" -%}
+{%- assign pp_cur = "" -%}
+{%- assign pp_differ = false -%}
+{%- assign pp_first_text = "" -%}
+{%- for option in product.option -%}
+  {%- include 'option-state' -%}
+  {%- if forloop.first -%}{%- assign pp_first_text = opt_price_text -%}{%- endif -%}
+  {%- if opt_buyable -%}
+    {%- if pp_min == "" -%}
+      {%- assign pp_min = opt_amount -%}
+      {%- assign pp_cur = opt_currency -%}
+    {%- else -%}
+      {%- if opt_amount != pp_min -%}{%- assign pp_differ = true -%}{%- endif -%}
+      {%- if opt_amount < pp_min -%}{%- assign pp_min = opt_amount -%}{%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if pp_min != "" -%}
+  {%- if pp_differ -%}From {% endif -%}
+  {%- include 'price' amount: pp_min, currency: pp_cur -%}
+{%- else -%}
+  {{- pp_first_text | escape -}}
+{%- endif -%}

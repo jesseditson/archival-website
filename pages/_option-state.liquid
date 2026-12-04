@@ -1,0 +1,21 @@
+{%- comment -%}
+  Reads `option` (a product.option) and sets, in the caller's scope:
+    opt_buyable     true when a payment account is connected and the
+                    option's variant_id matches a priced variant in it
+    opt_amount      the provider amount, or ""
+    opt_currency    the provider currency, or ""
+    opt_price_text  the formatted provider price, else the option's own text
+{%- endcomment -%}
+{%- assign opt_buyable = false -%}
+{%- assign opt_amount = "" -%}
+{%- assign opt_currency = "" -%}
+{%- assign opt_price_text = option.price -%}
+{%- if archival.payments.account and option.variant_id != blank -%}
+  {%- assign opt_variant = archival.payments.variants[option.variant_id] -%}
+  {%- if opt_variant and opt_variant.amount != blank -%}
+    {%- assign opt_buyable = true -%}
+    {%- assign opt_amount = opt_variant.amount -%}
+    {%- assign opt_currency = opt_variant.currency -%}
+    {%- capture opt_price_text -%}{% include 'price' amount: opt_amount, currency: opt_currency %}{%- endcapture -%}
+  {%- endif -%}
+{%- endif -%}

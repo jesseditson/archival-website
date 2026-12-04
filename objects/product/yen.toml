@@ -1,0 +1,13 @@
+order = 3
+name = "Currency Test"
+color = "#cccccc"
+
+[[option]]
+name = "One"
+variant_id = "demo-yen-one"
+price = "1200 yen"
+
+[[option]]
+name = "Two"
+variant_id = "demo-chf-one"
+price = "12.50 francs"

@@ -1,0 +1,33 @@
+{%- comment -%}
+  Prints a price from a provider amount (smallest unit) and currency.
+  Args: amount (integer), currency (ISO 4217, any case).
+{%- endcomment -%}
+{%- assign price_cur = currency | downcase -%}
+{%- assign price_zero = " bif clp djf gnf jpy kmf krw mga pyg rwf ugx vnd vuv xaf xof xpf " -%}
+{%- assign price_key = " " | append: price_cur | append: " " -%}
+{%- if price_zero contains price_key -%}
+  {%- assign price_whole = amount -%}
+  {%- assign price_cents = "" -%}
+{%- else -%}
+  {%- assign price_whole = amount | divided_by: 100 -%}
+  {%- assign price_cents = amount | modulo: 100 | prepend: "0" | slice: -2, 2 | prepend: "." -%}
+{%- endif -%}
+{%- assign price_digits = price_whole | append: "" -%}
+{%- assign price_len = price_digits.size -%}
+{%- assign price_num = "" -%}
+{%- for price_i in (1..price_len) -%}
+  {%- assign price_at = price_i | minus: 1 -%}
+  {%- assign price_ch = price_digits | slice: price_at, 1 -%}
+  {%- assign price_num = price_num | append: price_ch -%}
+  {%- assign price_left = price_len | minus: price_i -%}
+  {%- assign price_mod = price_left | modulo: 3 -%}
+  {%- if price_left > 0 and price_mod == 0 -%}{%- assign price_num = price_num | append: "," -%}{%- endif -%}
+{%- endfor -%}
+{%- assign price_num = price_num | append: price_cents -%}
+{%- case price_cur -%}
+  {%- when "usd", "cad", "aud", "nzd" -%}${{ price_num }}
+  {%- when "eur" -%}€{{ price_num }}
+  {%- when "gbp" -%}£{{ price_num }}
+  {%- when "jpy" -%}¥{{ price_num }}
+  {%- else -%}{{ price_num }} {{ price_cur | upcase }}
+{%- endcase -%}

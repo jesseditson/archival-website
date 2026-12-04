@@ -16,3 +16,8 @@ price = "$22"
 name = "Large"
 variant_id = "demo-fern-large"
 price = "$38"
+
+[[option]]
+name = "Huge"
+variant_id = "demo-not-in-catalog"
+price = "$30"

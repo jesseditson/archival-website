@@ -1,2 +1,8 @@
 {% layout 'theme' title: product.name, path: product.path %}
 <h1>{{ product.name | escape }}</h1>
+<ul>
+{% for option in product.option %}
+  {%- include 'option-state' -%}
+  <li data-option="{{ option.name | escape }}" data-buyable="{{ opt_buyable }}">{{ opt_price_text | escape }}{% unless opt_buyable %} Coming soon{% endunless %}</li>
+{% endfor %}
+</ul>

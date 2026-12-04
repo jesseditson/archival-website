@@ -13,13 +13,44 @@
 </script>
 {%- endcapture -%}
 {% layout 'theme' title: "", path: "", jsonld: jsonld %}
-
-<section class="intro">
-  <h1>{{ site.name | escape }}</h1>
-  {% if site.description != blank %}<p>{{ site.description | escape }}</p>{% endif %}
-</section>
-<ul>
-{% for product in objects.product %}
-  <li>{{ product.name | escape }} {% include 'product-price' %}</li>
-{% endfor %}
-</ul>
+{%- assign count = objects.product.size %}
+<div class="home">
+  <h1 class="visually-hidden">{{ site.name | escape }}</h1>
+  {%- if site.intro != blank %}
+  <p class="home-intro">{{ site.intro | escape }}</p>
+  {%- endif %}
+  <ol class="row{% if count > 4 %} row--scroll{% endif %}" id="row" style="--count: {{ count }}" aria-label="Products">
+    {%- for product in objects.product %}
+    {%- assign slug = product.path | split: "/" | last %}
+    <li class="col on-color" style="--c: {{ product.color | default: '#141414' | escape }}; --i: {{ forloop.index0 }}">
+      <a class="col-link" href="/{{ product.path }}">
+        <span class="col-fill" style="view-transition-name: fill-{{ slug }}"></span>
+        <span class="col-media">
+          {%- if product.photo != blank %}
+          <img class="col-photo" src="{{ product.photo.url | escape }}" alt="" loading="{% if forloop.index > 4 %}lazy{% else %}eager{% endif %}" data-cutout="{% if product.cutout %}true{% else %}false{% endif %}" style="view-transition-name: photo-{{ slug }}">
+          {%- else %}
+          <span class="col-initial" aria-hidden="true" style="view-transition-name: photo-{{ slug }}">{{ product.name | slice: 0, 1 | escape }}</span>
+          {%- endif %}
+        </span>
+        <span class="col-text">
+          {%- if site.show_numbers != false %}
+          <span class="col-num" aria-hidden="true">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+          {%- endif %}
+          <span class="col-name" style="view-transition-name: name-{{ slug }}">{{ product.name | escape }}</span>
+          {%- if product.subtitle != blank %}
+          <span class="col-sub">{{ product.subtitle | escape }}</span>
+          {%- endif %}
+          <span class="col-price">{% include 'product-price' %}</span>
+          <span class="col-pill" aria-hidden="true">View</span>
+        </span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+  {%- if count > 4 %}
+  <div class="row-nav">
+    <button class="row-prev" type="button" aria-controls="row" aria-label="Previous products"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="row-next" type="button" aria-controls="row" aria-label="Next products"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  {%- endif %}
+</div>

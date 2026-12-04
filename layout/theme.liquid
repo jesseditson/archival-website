@@ -78,7 +78,7 @@
     {%- endif %}
     <script type="module" src="/js/shop.js"></script>
   </head>
-  <body data-selling="{{ selling }}" style="--shop: {{ site.color | default: '#141414' | escape }}">
+  <body data-selling="{{ selling }}" style="--shop: {{ site.color | default: '#141414' | escape }}; --page: {{ page_color | escape }}">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="rail">
       <a class="rail-name" href="/">{{ site_name | escape }}</a>
@@ -92,7 +92,7 @@
     <main id="main">
       {{ page_content }}
     </main>
-    <footer class="site-footer">
+    <footer class="site-footer on-color">
       {%- if site.link.size > 0 %}
       <ul class="footer-links">
         {%- for link in site.link %}

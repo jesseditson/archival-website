@@ -1,8 +1,111 @@
-{% layout 'theme' title: product.name, path: product.path, color: product.color %}
-<h1>{{ product.name | escape }}</h1>
-<ul>
-{% for option in product.option %}
+{%- assign site = objects.site -%}
+{%- assign slug = product.path | split: "/" | last -%}
+{%- assign selling = false -%}
+{%- if archival.payments.account -%}{%- assign selling = true -%}{%- endif -%}
+{%- assign word = product.display_word | default: product.name -%}
+{%- assign word_parts = word | split: " " -%}
+{%- assign longest = 1 -%}
+{%- for part in word_parts -%}{%- if part.size > longest -%}{%- assign longest = part.size -%}{%- endif -%}{%- endfor -%}
+
+{%- comment -%} Neighbors in the row, wrapping at both ends. {%- endcomment -%}
+{%- assign prev_p = objects.product.last -%}
+{%- assign next_p = objects.product.first -%}
+{%- assign last_seen = objects.product.last -%}
+{%- assign found = false -%}
+{%- assign next_set = false -%}
+{%- for p in objects.product -%}
+  {%- if found and next_set == false -%}{%- assign next_p = p -%}{%- assign next_set = true -%}{%- endif -%}
+  {%- if p.path == product.path -%}{%- assign prev_p = last_seen -%}{%- assign found = true -%}{%- assign number = forloop.index -%}{%- endif -%}
+  {%- assign last_seen = p -%}
+{%- endfor -%}
+
+{%- comment -%} The option selected at first: the first buyable one, else the first. {%- endcomment -%}
+{%- assign selected = 1 -%}
+{%- for option in product.option -%}
   {%- include 'option-state' -%}
-  <li data-option="{{ option.name | escape }}" data-buyable="{{ opt_buyable }}">{{ opt_price_text | escape }}{% unless opt_buyable %} Coming soon{% endunless %}</li>
-{% endfor %}
-</ul>
+  {%- if opt_buyable -%}{%- assign selected = forloop.index -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+
+{%- layout 'theme' title: product.name, path: product.path, color: product.color -%}
+<article class="pdp on-color" style="--c: {{ product.color | default: '#141414' | escape }}">
+  <div class="pdp-fill" style="view-transition-name: fill-{{ slug }}"></div>
+
+  <div class="pdp-stage">
+    <div class="pdp-word-wrap" aria-hidden="true">
+      <p class="pdp-word" style="--longest: {{ longest }}; view-transition-name: name-{{ slug }}">{{ word | escape }}</p>
+    </div>
+    {%- if product.photo != blank %}
+    <figure class="pdp-photo" data-cutout="{% if product.cutout %}true{% else %}false{% endif %}">
+      <img class="pdp-main" src="{{ product.photo.url | escape }}" alt="{{ product.photo.description | default: product.name | escape }}" fetchpriority="high" style="view-transition-name: photo-{{ slug }}">
+    </figure>
+    {%- if product.image.size > 0 %}
+    <ul class="pdp-thumbs" aria-label="Photos">
+      <li><button type="button" data-src="{{ product.photo.url | escape }}" aria-pressed="true" aria-label="Photo 1"><img src="{{ product.photo.url | escape }}" alt="" loading="lazy"></button></li>
+      {%- for extra in product.image %}
+      {%- if extra.image != blank %}
+      <li><button type="button" data-src="{{ extra.image.url | escape }}" aria-pressed="false" aria-label="Photo {{ forloop.index | plus: 1 }}"><img src="{{ extra.image.url | escape }}" alt="" loading="lazy"></button></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- else %}
+    <figure class="pdp-photo" data-cutout="false">
+      <span class="pdp-initial" aria-hidden="true" style="view-transition-name: photo-{{ slug }}">{{ product.name | slice: 0, 1 | escape }}</span>
+    </figure>
+    {%- endif %}
+  </div>
+
+  <div class="pdp-info">
+    {%- if site.show_numbers != false %}
+    <p class="pdp-num" data-reveal="0" aria-hidden="true">{{ number | prepend: "0" | slice: -2, 2 }}</p>
+    {%- endif %}
+    <h1 class="pdp-name" data-reveal="1">{{ product.name | escape }}</h1>
+    <p class="pdp-meta" data-reveal="2">
+      {%- if product.subtitle != blank %}<span class="pdp-sub">{{ product.subtitle | escape }}</span> {% endif -%}
+      <span class="pdp-meta-price">{% include 'product-price' %}</span>
+      {%- if product.was_price != blank %} <s class="pdp-was">{{ product.was_price | escape }}</s>{% endif -%}
+    </p>
+    {%- if product.description != blank %}
+    <div class="pdp-desc markdown" data-reveal="3">{{ product.description }}</div>
+    {%- endif %}
+    <a class="pdp-back" href="/" data-reveal="4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All products</a>
+  </div>
+
+  <div class="pdp-buy" data-reveal="5">
+    <fieldset class="pdp-options"{% if product.option.size < 2 %} hidden{% endif %}>
+      <legend{% if product.option_label == blank %} class="visually-hidden"{% endif %}>{{ product.option_label | default: "Options" | escape }}</legend>
+      {%- for option in product.option %}
+      {%- include 'option-state' %}
+      <label class="pdp-option">
+        <input type="radio" name="option" value="{{ forloop.index }}" data-option="{{ option.name | escape }}" data-buyable="{{ opt_buyable }}" data-variant="{% if opt_buyable %}{{ option.variant_id | escape }}{% endif %}" data-price-text="{{ opt_price_text | escape }}"{% if forloop.index == selected %} checked{% endif %}>
+        <span>{{ option.name | escape }}</span>
+      </label>
+      {%- endfor %}
+    </fieldset>
+    {%- for option in product.option %}
+    {%- if forloop.index == selected %}
+    {%- include 'option-state' %}
+    {%- if selling %}
+    <div class="pdp-qty stepper" role="group" aria-label="Quantity">
+      <button type="button" data-step="-1" aria-label="Fewer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <output aria-live="polite">1</output>
+      <button type="button" data-step="1" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    {%- endif %}
+    <p class="pdp-price">{{ opt_price_text | escape }}</p>
+    {%- if opt_buyable %}
+    <button class="pdp-add" type="button" data-variant="{{ option.variant_id | escape }}">Add to bag</button>
+    {%- else %}
+    <button class="pdp-add" type="button" data-variant="" disabled>Coming soon</button>
+    {%- endif %}
+    {%- endif %}
+    {%- endfor %}
+  </div>
+
+  {%- if objects.product.size > 1 %}
+  <nav class="pdp-walk" aria-label="More products">
+    <a class="pdp-prev" href="/{{ prev_p.path }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">Previous: {{ prev_p.name | escape }}</span></a>
+    <a class="pdp-next" href="/{{ next_p.path }}"><span class="visually-hidden">Next: {{ next_p.name | escape }}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+  {%- endif %}
+</article>

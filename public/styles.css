@@ -537,6 +537,7 @@ button {
 /* ---------------------------------------------------------------- Footer */
 
 .site-footer {
+  --c: var(--paper);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -544,11 +545,16 @@ button {
   gap: 0.75rem 2rem;
   padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
   font-size: 0.875rem;
-  color: var(--ink-soft);
+}
+
+body:has(.pdp) .site-footer {
+  --c: var(--page);
+  background: var(--page);
 }
 
 .site-footer p {
   margin: 0;
+  opacity: 0.72;
 }
 
 .footer-links {
@@ -561,14 +567,14 @@ button {
 }
 
 .site-footer a {
-  color: var(--ink);
+  color: inherit;
   text-decoration-thickness: 0.0625rem;
   text-underline-offset: 0.2em;
-  transition: color 200ms var(--ease);
+  transition: opacity 200ms var(--ease);
 }
 
 .site-footer a:hover {
-  color: var(--shop);
+  opacity: 0.7;
 }
 
 /* ------------------------------------------------------------------ Home */
@@ -819,6 +825,443 @@ button {
 
   .row-nav {
     display: none;
+  }
+}
+
+/* --------------------------------------------------------------- Product */
+
+.pdp {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.5fr) minmax(16rem, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "word word word"
+    "info photo thumbs"
+    "info buy buy";
+  column-gap: clamp(1rem, 3vw, 3rem);
+  min-height: 100svh;
+  padding: clamp(1rem, 2vw, 1.75rem) clamp(1.25rem, 3vw, 2.75rem) clamp(1.25rem, 2.5vw, 2rem);
+  overflow: hidden;
+}
+
+.pdp-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 48%, color-mix(in oklch, var(--c), white 16%), transparent 55%),
+    var(--c);
+}
+
+.pdp-stage {
+  display: contents;
+}
+
+.pdp-word-wrap {
+  grid-area: word;
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.pdp-word {
+  margin: 0;
+  font-size: clamp(3.5rem, calc(100cqi / (var(--longest) * 0.6)), 17rem);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.pdp-photo {
+  grid-area: photo;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  margin: clamp(-9rem, -9vw, -2.5rem) 0 0;
+  min-height: 0;
+}
+
+.pdp-main {
+  display: block;
+  max-height: min(60svh, 38rem);
+  width: auto;
+  object-fit: contain;
+}
+
+.pdp-photo[data-cutout="true"] .pdp-main {
+  animation: bob 6s ease-in-out infinite;
+}
+
+.pdp-photo[data-cutout="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1.25rem;
+  z-index: -1;
+  width: 60%;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.28);
+  filter: blur(0.875rem);
+  transform: translateX(-50%);
+  animation: bob-shadow 6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-0.5rem);
+  }
+}
+
+@keyframes bob-shadow {
+  50% {
+    transform: translateX(-50%) scale(0.9);
+    opacity: 0.8;
+  }
+}
+
+.pdp-photo[data-cutout="false"] .pdp-main {
+  aspect-ratio: 4 / 5;
+  max-height: min(56svh, 36rem);
+  object-fit: cover;
+  border-radius: 1.5rem;
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.22);
+  rotate: -2deg;
+}
+
+.pdp-initial {
+  display: grid;
+  place-items: center;
+  width: min(22rem, 60vw);
+  aspect-ratio: 4 / 5;
+  border: 0.125rem solid color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 1.5rem;
+  font-size: clamp(8rem, 16vw, 14rem);
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 0.125rem var(--on);
+}
+
+.pdp-thumbs {
+  grid-area: thumbs;
+  align-self: center;
+  justify-self: end;
+  display: flex;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdp-thumbs button {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  padding: 0.25rem;
+  border: 0.125rem solid transparent;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--on) 14%, transparent);
+  cursor: pointer;
+  transition: border-color 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.pdp-thumbs button:hover {
+  transform: translateY(-0.125rem);
+}
+
+.pdp-thumbs button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+
+.pdp-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0.625rem;
+}
+
+.pdp-info {
+  grid-area: info;
+  align-self: end;
+  max-width: 24rem;
+  padding-bottom: 0.25rem;
+}
+
+.pdp-num {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdp-name {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.pdp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  margin: 0 0 0.875rem;
+  font-size: 1.0625rem;
+}
+
+.pdp-meta-price {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdp-was {
+  opacity: 0.6;
+}
+
+.pdp-desc {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.pdp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.pdp-back svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 200ms var(--ease);
+}
+
+.pdp-back:hover svg {
+  transform: translateX(-0.25rem);
+}
+
+.pdp-buy {
+  grid-area: buy;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem 1.25rem;
+  padding-top: 1.5rem;
+}
+
+.pdp-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 auto 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.pdp-options legend {
+  float: left;
+  margin-right: 0.5rem;
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+.pdp-option {
+  position: relative;
+}
+
+.pdp-option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pdp-option span {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 0.0625rem solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 62rem;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease),
+    transform 200ms var(--ease);
+}
+
+.pdp-option input:checked + span {
+  background: var(--on);
+  border-color: var(--on);
+  color: var(--c);
+}
+
+.pdp-option input:active + span {
+  transform: scale(0.94);
+}
+
+.pdp-option input:focus-visible + span {
+  outline: 0.125rem solid currentColor;
+  outline-offset: 0.1875rem;
+}
+
+.pdp-price {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdp-add {
+  min-height: 3.5rem;
+  min-width: 11rem;
+  padding: 0 2rem;
+  border: 0.0625rem solid var(--on);
+  border-radius: 62rem;
+  background: var(--on);
+  color: var(--c);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+}
+
+.pdp-add:hover:not(:disabled) {
+  transform: translateY(-0.125rem);
+}
+
+.pdp-add:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.pdp-add:disabled {
+  background: transparent;
+  color: inherit;
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+  cursor: not-allowed;
+}
+
+.pdp-walk {
+  position: absolute;
+  top: clamp(1rem, 2vw, 1.75rem);
+  right: clamp(1.25rem, 3vw, 2.75rem);
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pdp-walk a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 62rem;
+  background: color-mix(in srgb, var(--on) 16%, transparent);
+  backdrop-filter: blur(0.5rem);
+  transition: background-color 200ms var(--ease);
+}
+
+.pdp-walk a:hover {
+  background: color-mix(in srgb, var(--on) 28%, transparent);
+}
+
+.pdp-walk svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (max-width: 63.99rem) and (min-width: 48rem) {
+  .pdp {
+    grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.3fr);
+    grid-template-areas:
+      "word word"
+      "info photo"
+      "thumbs thumbs"
+      "buy buy";
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+  }
+
+  .pdp-thumbs {
+    justify-self: center;
+    padding-top: 1rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .pdp {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "word"
+      "photo"
+      "thumbs"
+      "info"
+      "buy";
+    min-height: 0;
+    padding-bottom: 0;
+    overflow: clip;
+  }
+
+  .pdp-word-wrap {
+    padding-right: 6.5rem;
+  }
+
+  .pdp-photo {
+    margin-top: -1.5rem;
+  }
+
+  .pdp-main {
+    max-height: 52svh;
+  }
+
+  .pdp-thumbs {
+    justify-self: center;
+    padding-top: 1.25rem;
+  }
+
+  .pdp-info {
+    padding: 1.75rem 0 1rem;
+  }
+
+  .pdp-buy {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 0 calc(-1 * clamp(1.25rem, 3vw, 2.75rem));
+    padding: 0.875rem clamp(1.25rem, 3vw, 2.75rem) calc(0.875rem + env(safe-area-inset-bottom));
+    background: var(--c);
+    box-shadow: 0 -0.0625rem 0 color-mix(in srgb, currentColor 18%, transparent);
+    gap: 0.75rem;
+  }
+
+  .pdp-options {
+    width: 100%;
+    margin: 0;
+  }
+
+  .pdp-price {
+    margin-right: auto;
+    font-size: 1.5rem;
+  }
+
+  .pdp-add {
+    min-width: 0;
+    flex: 1;
+    max-width: 14rem;
   }
 }
 

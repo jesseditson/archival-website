@@ -53,8 +53,13 @@
 </script>
 {%- endcapture -%}
 
-{%- layout 'theme' title: product.name, path: product.path, color: product.color, jsonld: jsonld -%}
-<article class="pdp on-color" style="--c: {{ product.color | default: '#141414' | escape }}">
+{%- capture share_text -%}{{ product.description | replace: "</li>", " " | replace: "</p>", " " | strip_html | strip_newlines | strip | truncate: 160 }}{%- endcapture -%}
+{%- if share_text == blank -%}{%- assign share_text = product.subtitle -%}{%- endif -%}
+{%- assign share_image = "" -%}
+{%- if product.photo != blank -%}{%- assign share_image = product.photo.url -%}{%- endif -%}
+{%- layout 'theme' title: product.name, path: product.path, color: product.color, jsonld: jsonld, description: share_text, image: share_image, og_type: "product" -%}
+{%- include 'ink' hex: product.color %}
+<article class="pdp on-color" style="--c: {{ product.color | default: '#141414' | escape }}; --on-fallback: {{ ink }}">
   <div class="pdp-fill" style="view-transition-name: fill-{{ slug }}"></div>
 
   <div class="pdp-stage">
@@ -104,7 +109,7 @@
       {%- for option in product.option %}
       {%- include 'option-state' %}
       <label class="pdp-option">
-        <input type="radio" name="option" value="{{ forloop.index }}" data-option="{{ option.name | escape }}" data-buyable="{{ opt_buyable }}" data-variant="{% if opt_buyable %}{{ option.variant_id | escape }}{% endif %}" data-price-text="{{ opt_price_text | escape }}"{% if forloop.index == selected %} checked{% endif %}>
+        <input type="radio" name="option" autocomplete="off" value="{{ forloop.index }}" data-option="{{ option.name | escape }}" data-buyable="{{ opt_buyable }}" data-variant="{% if opt_buyable %}{{ option.variant_id | escape }}{% endif %}" data-price-text="{{ opt_price_text | escape }}"{% if forloop.index == selected %} checked{% endif %}>
         <span>{{ option.name | escape }}</span>
       </label>
       {%- endfor %}
@@ -127,6 +132,9 @@
     {%- endif %}
     {%- endif %}
     {%- endfor %}
+    {%- if product.option.size == 0 %}
+    <button class="pdp-add" type="button" data-variant="" disabled>Coming soon</button>
+    {%- endif %}
   </div>
 
   {%- if objects.product.size > 1 %}

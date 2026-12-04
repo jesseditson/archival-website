@@ -49,13 +49,14 @@
 
 /* Text on a color: white on dark colors, ink on light ones. */
 .on-color {
-  --on: var(--ink);
+  /* --on-fallback is computed from the hex at build time (see _ink.liquid). */
+  --on: var(--on-fallback, var(--ink));
   color: var(--on);
 }
 
 @supports (color: oklch(from red l c h)) {
   .on-color {
-    --on: oklch(from var(--c) clamp(0, (0.68 - l) * 1000, 1) 0 0);
+    --on: oklch(from var(--c) clamp(0, (0.6 - l) * 1000, 1) 0 0);
   }
 }
 
@@ -160,11 +161,11 @@ button {
   max-height: calc(100vh - 8rem);
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: color 200ms var(--ease);
+  transition: opacity 200ms var(--ease);
 }
 
 .rail-name:hover {
-  color: var(--shop);
+  opacity: 0.6;
 }
 
 .bag-button {
@@ -201,8 +202,10 @@ button {
   height: 1.25rem;
   padding: 0 0.3125rem;
   border-radius: 62rem;
-  background: var(--shop);
-  color: #fff;
+  --c: var(--shop);
+  --on-fallback: var(--shop-on);
+  background: var(--c);
+  color: var(--on);
   font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1.25rem;
@@ -538,6 +541,7 @@ button {
 
 .site-footer {
   --c: var(--paper);
+  --on-fallback: var(--ink);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -549,6 +553,7 @@ button {
 
 body:has(.pdp) .site-footer {
   --c: var(--page);
+  --on-fallback: var(--page-on);
   background: var(--page);
 }
 
@@ -880,7 +885,7 @@ body:has(.pdp) .site-footer {
 
 .pdp-word {
   margin: 0;
-  font-size: clamp(3.5rem, calc(100cqi / (var(--longest) * 0.6)), 17rem);
+  font-size: clamp(2rem, calc(100cqi / (var(--longest) * 0.6)), 17rem);
   font-weight: 850;
   letter-spacing: -0.045em;
   line-height: 0.86;
@@ -1220,6 +1225,7 @@ body:has(.pdp) .site-footer {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
     grid-template-areas:
+      "walk"
       "word"
       "photo"
       "thumbs"
@@ -1228,6 +1234,21 @@ body:has(.pdp) .site-footer {
     min-height: 0;
     padding-bottom: 0;
     overflow: clip;
+  }
+
+  .pdp-walk {
+    grid-area: walk;
+    position: static;
+    justify-self: end;
+    margin-bottom: 0.5rem;
+  }
+
+  .pdp-word-wrap {
+    padding-right: 0;
+  }
+
+  .pdp-word {
+    font-size: clamp(1.5rem, calc(100cqi / (var(--longest) * 0.6)), 9rem);
   }
 
   .pdp-photo {
@@ -1279,6 +1300,7 @@ body:has(.pdp) .site-footer {
 
 #not-found {
   --c: var(--shop);
+  --on-fallback: var(--shop-on);
   display: grid;
   place-items: center;
   align-content: center;

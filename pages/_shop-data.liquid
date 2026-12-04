@@ -6,7 +6,8 @@
 {%- assign sd_currency = archival.payments.account.currency | default: "" -%}
 <script type="application/json" id="shop-data">
 {"currency": "{{ sd_currency | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}",
-"shipping": {% if site.collect_shipping %}{"countries": [{% for place in site.ship_to %}{% if place.country != blank %}"{{ place.country | upcase | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}"{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}]}{% else %}null{% endif %},
+{%- assign sd_first_place = true -%}
+"shipping": {% if site.collect_shipping %}{"countries": [{% for place in site.ship_to %}{% if place.country != blank %}{% unless sd_first_place %}, {% endunless %}{% assign sd_first_place = false %}"{{ place.country | strip | upcase | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}"{% endif %}{% endfor %}]}{% else %}null{% endif %},
 "variants": {
 {%- for product in objects.product -%}
   {%- for option in product.option -%}

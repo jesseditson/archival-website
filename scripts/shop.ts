@@ -43,6 +43,19 @@ export function subtotal(
   return { amount, currency };
 }
 
+export function splitLines(
+  lines: CartLine[],
+  variants: Record<string, VariantInfo>,
+): { known: CartLine[]; unknown: string[] } {
+  const known: CartLine[] = [];
+  const unknown: string[] = [];
+  for (const line of lines) {
+    if (variants[line.variant]) known.push(line);
+    else unknown.push(line.variant);
+  }
+  return { known, unknown };
+}
+
 export function clampQty(n: number): number {
   return Math.min(99, Math.max(1, Math.round(n) || 1));
 }
@@ -73,18 +86,28 @@ function setAddButton(button: HTMLButtonElement, variant: string): void {
   button.textContent = variant === "" ? "Coming soon" : "Add to bag";
 }
 
-function initOptions(): void {
+function syncOption(input: HTMLInputElement): void {
   const price = document.querySelector<HTMLElement>(".pdp-price");
   const add = document.querySelector<HTMLButtonElement>(".pdp-add");
+  if (price) price.textContent = input.dataset.priceText ?? "";
+  if (add && document.body.dataset.cartReady === "true") {
+    setAddButton(add, input.dataset.variant ?? "");
+  }
+}
+
+function initOptions(): void {
   for (const input of document.querySelectorAll<HTMLInputElement>('.pdp-options input[name="option"]')) {
     input.addEventListener("change", () => {
-      if (!input.checked) return;
-      if (price) price.textContent = input.dataset.priceText ?? "";
-      if (add && document.body.dataset.cartReady === "true") {
-        setAddButton(add, input.dataset.variant ?? "");
-      }
+      if (input.checked) syncOption(input);
     });
   }
+}
+
+// A browser that restored a different choice than the page was built with
+// gets the price and button that match what is checked.
+function resyncOption(): void {
+  const checked = document.querySelector<HTMLInputElement>('.pdp-options input[name="option"]:checked');
+  if (checked) syncOption(checked);
 }
 
 function initQuantity(): void {
@@ -196,6 +219,8 @@ function initBag(cart: Cart, data: ShopData): void {
   if (!bagButton || !dialog || !list || !total || !error || !checkout) return;
   const badge = bagButton.querySelector<HTMLElement>(".bag-count");
   let lastCount = -1;
+  // While a photo flies to the bag, the badge waits for it to land.
+  let landsAt = 0;
 
   const lineView = (line: CartLine, info: VariantInfo): HTMLLIElement => {
     const item = el("li", "bag-line");
@@ -243,15 +268,22 @@ function initBag(cart: Cart, data: ShopData): void {
   };
 
   const render = (lines: CartLine[]) => {
-    const known = lines.filter((line) => data.variants[line.variant]);
+    // A line the shop no longer sells would still go to checkout, so it leaves the cart.
+    const { known, unknown } = splitLines(lines, data.variants);
+    if (unknown.length) {
+      for (const variant of unknown) cart.remove(variant);
+      return;
+    }
     const count = known.reduce((n, line) => n + line.quantity, 0);
     if (badge) badge.textContent = String(count);
     bagButton.toggleAttribute("data-count", count > 0);
     bagButton.setAttribute("aria-label", count === 1 ? "Bag, 1 item" : `Bag, ${count} items`);
     if (lastCount >= 0 && count > lastCount && !reducedMotion()) {
-      bagButton.classList.remove("is-popping");
-      void bagButton.offsetWidth;
-      bagButton.classList.add("is-popping");
+      window.setTimeout(() => {
+        bagButton.classList.remove("is-popping");
+        void bagButton.offsetWidth;
+        bagButton.classList.add("is-popping");
+      }, Math.max(0, landsAt - performance.now()));
     }
     lastCount = count;
     dialog.toggleAttribute("data-empty", known.length === 0);
@@ -300,8 +332,11 @@ function initBag(cart: Cart, data: ShopData): void {
     const output = document.querySelector<HTMLOutputElement>(".pdp-qty output");
     const qty = clampQty(Number(output?.value ?? 1));
     const photo = document.querySelector<HTMLElement>(".pdp-main, .pdp-initial");
-    if (photo) flyToBag(photo, bagButton);
-    window.setTimeout(() => cart.add(variant, qty), reducedMotion() ? 0 : 480);
+    if (photo && !reducedMotion()) {
+      landsAt = performance.now() + 480;
+      flyToBag(photo, bagButton);
+    }
+    cart.add(variant, qty);
     add.textContent = "Added";
     window.setTimeout(() => {
       if (add.dataset.variant === variant) add.textContent = "Add to bag";
@@ -314,6 +349,7 @@ function initBag(cart: Cart, data: ShopData): void {
 
 function init(): void {
   initOptions();
+  resyncOption();
   initQuantity();
   initThumbs();
   initRow();
@@ -331,6 +367,7 @@ function init(): void {
     return;
   }
   document.body.dataset.cartReady = "true";
+  resyncOption();
   initBag(cart, JSON.parse(dataNode.textContent ?? "{}") as ShopData);
 }
 

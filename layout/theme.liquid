@@ -8,6 +8,8 @@
     noindex: true on utility pages (404, thank-you, search results)
     jsonld:  a captured <script type="application/ld+json"> block
     color:   the page's own color (a product's), else the shop's
+    description, image, og_type: the page's own share text, image URL and
+             og:type, else the shop's description, og_image and "website"
 {%- endcomment -%}
 {%- assign site = objects.site -%}
 {%- assign site_name = site.name -%}
@@ -21,6 +23,11 @@
 {%- if site.og_image != blank -%}
   {%- assign og_image_url = site.og_image.url -%}
 {%- endif -%}
+{%- if image -%}{%- if image != blank -%}{%- assign og_image_url = image -%}{%- endif -%}{%- endif -%}
+{%- assign meta_desc = site.description -%}
+{%- if description -%}{%- if description != blank -%}{%- assign meta_desc = description -%}{%- endif -%}{%- endif -%}
+{%- assign og_kind = "website" -%}
+{%- if og_type -%}{%- if og_type != blank -%}{%- assign og_kind = og_type -%}{%- endif -%}{%- endif -%}
 {%- assign page_color = site.color | default: "#141414" -%}
 {%- if color -%}{%- if color != blank -%}{%- assign page_color = color -%}{%- endif -%}{%- endif -%}
 {%- assign selling = false -%}
@@ -42,13 +49,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page_title | escape }}</title>
-    <meta name="description" content="{{ site.description | escape }}">
+    <meta name="description" content="{{ meta_desc | escape }}">
     <link rel="canonical" href="{{ canonical_url | escape }}">
     {% if noindex %}<meta name="robots" content="noindex">{% endif %}
 
     <meta property="og:title" content="{{ page_title | escape }}">
-    <meta property="og:description" content="{{ site.description | escape }}">
-    <meta property="og:type" content="website">
+    <meta property="og:description" content="{{ meta_desc | escape }}">
+    <meta property="og:type" content="{{ og_kind | escape }}">
     <meta property="og:url" content="{{ canonical_url | escape }}">
     <meta property="og:site_name" content="{{ site_name | escape }}">
     {% if og_image_url != blank %}
@@ -59,7 +66,7 @@
     <meta name="twitter:card" content="summary">
     {% endif %}
     <meta name="twitter:title" content="{{ page_title | escape }}">
-    <meta name="twitter:description" content="{{ site.description | escape }}">
+    <meta name="twitter:description" content="{{ meta_desc | escape }}">
 
     <meta name="theme-color" content="{{ page_color | escape }}">
 
@@ -78,14 +85,16 @@
     {%- endif %}
     <script type="module" src="/js/shop.js"></script>
   </head>
-  <body data-selling="{{ selling }}" style="--shop: {{ site.color | default: '#141414' | escape }}; --page: {{ page_color | escape }}">
+  {%- include 'ink' hex: site.color %}{% assign shop_on = ink %}
+  {%- include 'ink' hex: page_color %}
+  <body data-selling="{{ selling }}" style="--shop: {{ site.color | default: '#141414' | escape }}; --shop-on: {{ shop_on }}; --page: {{ page_color | escape }}; --page-on: {{ ink }}">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="rail">
       <a class="rail-name" href="/">{{ site_name | escape }}</a>
       {%- if selling %}
       <button class="bag-button" type="button" aria-controls="bag" aria-expanded="false" aria-label="Bag">
         <svg class="bag-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-        <span class="bag-count" aria-hidden="true">0</span>
+        <span class="bag-count on-color" aria-hidden="true">0</span>
       </button>
       {%- endif %}
     </header>

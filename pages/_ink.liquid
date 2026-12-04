@@ -1,0 +1,25 @@
+{%- comment -%}
+  Sets `ink` to the text color that reads on the color `hex` ("#rrggbb"):
+  #141414 on light colors, #ffffff on dark ones. Browsers with relative
+  color syntax compute this in CSS; this value is their fallback.
+{%- endcomment -%}
+{%- assign ink_hex = hex | default: "#141414" | downcase | remove: "#" -%}
+{%- assign ink_level = 0 -%}
+{%- for ink_i in (0..5) -%}
+  {%- assign ink_ch = ink_hex | slice: ink_i, 1 -%}
+  {%- case ink_ch -%}
+    {%- when "a" -%}{%- assign ink_v = 10 -%}
+    {%- when "b" -%}{%- assign ink_v = 11 -%}
+    {%- when "c" -%}{%- assign ink_v = 12 -%}
+    {%- when "d" -%}{%- assign ink_v = 13 -%}
+    {%- when "e" -%}{%- assign ink_v = 14 -%}
+    {%- when "f" -%}{%- assign ink_v = 15 -%}
+    {%- else -%}{%- assign ink_v = ink_ch | plus: 0 -%}
+  {%- endcase -%}
+  {%- if ink_i < 2 -%}{%- assign ink_w = 299 -%}{%- elsif ink_i < 4 -%}{%- assign ink_w = 587 -%}{%- else -%}{%- assign ink_w = 114 -%}{%- endif -%}
+  {%- assign ink_odd = ink_i | modulo: 2 -%}
+  {%- if ink_odd == 0 -%}{%- assign ink_v = ink_v | times: 16 -%}{%- endif -%}
+  {%- assign ink_part = ink_v | times: ink_w -%}
+  {%- assign ink_level = ink_level | plus: ink_part -%}
+{%- endfor -%}
+{%- if ink_level > 150000 -%}{%- assign ink = "#141414" -%}{%- else -%}{%- assign ink = "#ffffff" -%}{%- endif -%}

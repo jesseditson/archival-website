@@ -32,7 +32,8 @@
   <ol class="row" id="row" style="--count: {{ count }}" aria-label="Products">
     {%- for product in objects.product %}
     {%- assign slug = product.path | split: "/" | last %}
-    <li class="col on-color" style="--c: {{ product.color | default: '#141414' | escape }}; --i: {{ forloop.index0 }}">
+    {%- include 'ink' hex: product.color %}
+    <li class="col on-color" style="--c: {{ product.color | default: '#141414' | escape }}; --on-fallback: {{ ink }}; --i: {{ forloop.index0 }}">
       <a class="col-link" href="/{{ product.path }}">
         <span class="col-fill" style="view-transition-name: fill-{{ slug }}"></span>
         <span class="col-media">

@@ -20,7 +20,9 @@
     {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
-{%- if pp_min != "" -%}
+{%- if product.option.size == 0 -%}
+  Coming soon
+{%- elsif pp_min != "" -%}
   {%- if pp_differ -%}From {% endif -%}
   {%- include 'price' amount: pp_min, currency: pp_cur -%}
 {%- else -%}

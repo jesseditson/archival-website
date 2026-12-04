@@ -726,7 +726,7 @@ body:has(.pdp) .site-footer {
   letter-spacing: -0.025em;
   line-height: 1.05;
   overflow-wrap: anywhere;
-  transition: color 250ms var(--ease);
+  transition: color 250ms var(--ease), opacity 250ms var(--ease);
 }
 
 .col-sub {
@@ -776,11 +776,9 @@ body:has(.pdp) .site-footer {
     color: var(--c);
   }
 
-  /* While one column is in color, the other names turn to outlines. */
+  /* While one column is in color, the other names step back. */
   .row:has(.col-link:hover) .col-link:not(:hover) .col-name {
-    -webkit-text-fill-color: var(--paper);
-    -webkit-text-stroke: 0.125rem var(--ink);
-    paint-order: stroke fill;
+    opacity: 0.32;
   }
 }
 

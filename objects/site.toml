@@ -1,2 +1,21 @@
-name = "Archival Website"
-description = "A new site built with Archival."
+name = "Greenhouse Nine"
+description = "Six easy houseplants, potted by hand in colors you will want to keep."
+intro = "Six plants, six pots, all potted by hand."
+color = "#2f6b3a"
+show_numbers = true
+collect_shipping = true
+bag_note = "Ships in 2 to 3 days, packed in paper."
+
+[[ship_to]]
+country = "US"
+
+[[ship_to]]
+country = "CA"
+
+[[link]]
+label = "Instagram"
+url = "https://instagram.com/"
+
+[[link]]
+label = "hello@example.com"
+url = "mailto:hello@example.com"

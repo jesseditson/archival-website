@@ -1,20 +1,47 @@
 #:schema https://archival.dev/schemas/archival_objects.schema.json
-# The content schema. Every type name is singular: root objects are addressed
-# by their own name, and lists pluralize themselves in templates.
+# The content schema. Every type name is singular.
 
-# The identity object. The layout reads it on every page.
+# The shop itself. The layout reads it on every page.
 [site]
 name = "string"
 description = "string"
+intro = "string"
 og_image = "image"
 favicon = "image"
+color = "hex"
+show_numbers = "boolean"
+collect_shipping = "boolean"
+bag_note = "string"
 
-# A list type, one file per item under objects/<type>/, looks like this.
-# `template` makes each item render through pages/<type>.liquid to /<type>/<file>.
-# `order` is built in: set it in each item's file, never declare it here.
-#
-# [post]
-# title = "string"
-# publish_date = "date"
-# body = "markdown"
-# template = "post"
+# Countries the shop ships to, as two-letter codes. Empty ships anywhere.
+[site.ship_to]
+country = "string"
+
+# Footer links.
+[site.link]
+label = "string"
+url = "string"
+
+# One product. `order` (built in) sets its place in the row.
+[product]
+name = "string"
+display_word = "string"
+subtitle = "string"
+color = "hex"
+photo = "image"
+cutout = "boolean"
+was_price = "string"
+description = "markdown"
+option_label = "string"
+template = "product"
+
+# A way the product is sold: a size, an edition. variant_id is the payment
+# provider's own id; price is shown until the id matches the connected account.
+[product.option]
+name = "string"
+variant_id = "string"
+price = "string"
+
+# Extra photos for the thumbnail switcher.
+[product.image]
+image = "image"

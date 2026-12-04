@@ -1,0 +1,14 @@
+{
+  "account": { "name": "Greenhouse Nine (demo)", "currency": "usd" },
+  "catalog": {
+    "items": [
+      { "id": "demo-fern", "name": "Boston Fern", "variants": [
+        { "id": "demo-fern-small", "name": "Small", "amount": 2200, "currency": "usd" },
+        { "id": "demo-fern-large", "name": "Large", "amount": 3800, "currency": "usd" }
+      ] },
+      { "id": "demo-snake", "name": "Snake Plant", "variants": [
+        { "id": "demo-snake-medium", "name": "Medium", "amount": 3400, "currency": "usd" }
+      ] }
+    ]
+  }
+}

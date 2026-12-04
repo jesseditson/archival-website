@@ -1,13 +1,31 @@
 #:schema https://archival.dev/schemas/archival_editor.schema.json
-# How the editor lists each type. Every list type and every nested child list
-# gets a view; the one or two lists people add to most get a shortcut.
-# `primary`, `secondary` and `tertiary` name fields of that type, or `filename`.
-#
-# [[post.views]]
-# name = "default"
-# primary = "title"
-# secondary = "publish_date"
-#
-# [[shortcuts]]
-# name = "New Post"
-# path = "post"
+
+[payments]
+cart = true
+
+[[product.views]]
+name = "default"
+primary = "name"
+secondary = "subtitle"
+
+[[product.option.views]]
+name = "default"
+primary = "name"
+secondary = "variant_id"
+
+[[product.image.views]]
+name = "default"
+primary = "filename"
+
+[[site.ship_to.views]]
+name = "default"
+primary = "country"
+
+[[site.link.views]]
+name = "default"
+primary = "label"
+secondary = "url"
+
+[[shortcuts]]
+name = "New Product"
+path = "product"

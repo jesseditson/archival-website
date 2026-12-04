@@ -1,2 +1,9 @@
 #:schema https://archival.dev/schemas/manifest.schema.json
 upload_prefix = "archival-template-uploads/"
+name = "Swatch"
+description = "A small shop where every product has a color of its own."
+
+# A color written as #rrggbb.
+[editor_types.hex]
+type = "string"
+validate = ['^#[0-9a-fA-F]{6}$']

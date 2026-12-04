@@ -1,0 +1,13 @@
+order = 2
+name = "Snake Plant"
+display_word = "Snake"
+subtitle = "Matte clay pot"
+color = "#4f6b8f"
+cutout = true
+description = "Upright, striped leaves that forgive a missed watering."
+option_label = "Pot"
+
+[[option]]
+name = "Medium"
+variant_id = "demo-snake-medium"
+price = "$34"

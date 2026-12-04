@@ -1,0 +1,24 @@
+{%- comment -%}
+  The bag's data: every buyable option, keyed by its variant id. Only
+  rendered while a payment account is connected (see the layout).
+{%- endcomment -%}
+{%- assign sd_first = true -%}
+{%- assign sd_currency = archival.payments.account.currency | default: "" -%}
+<script type="application/json" id="shop-data">
+{"currency": "{{ sd_currency | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}",
+"shipping": {% if site.collect_shipping %}{"countries": [{% for place in site.ship_to %}{% if place.country != blank %}"{{ place.country | upcase | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}"{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}]}{% else %}null{% endif %},
+"variants": {
+{%- for product in objects.product -%}
+  {%- for option in product.option -%}
+    {%- include 'option-state' -%}
+    {%- if opt_buyable -%}
+      {%- unless sd_first %},{% endunless -%}
+      {%- assign sd_first = false -%}
+      {%- assign sd_thumb = "" -%}
+      {%- if product.photo != blank -%}{%- assign sd_thumb = product.photo.url -%}{%- endif %}
+"{{ option.variant_id | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}": {"product": "{{ product.name | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}", "option": "{{ option.name | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}", "single": {% if product.option.size == 1 %}true{% else %}false{% endif %}, "path": "/{{ product.path }}", "thumb": "{{ sd_thumb | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}", "amount": {{ opt_amount }}, "currency": "{{ opt_currency | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}", "color": "{{ product.color | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}"}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor %}
+}}
+</script>

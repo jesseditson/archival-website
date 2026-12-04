@@ -1,7 +1,5 @@
 /* =========================================================================
-   Starter stylesheet. A neutral base for a new template to replace: change
-   the tokens and the page styles, keep the structure (skip link, footer,
-   404, reduced motion, and the .markdown block at the end).
+   Swatch. Every product owns a color; the page takes it over.
    Every dimension is in rem (1rem is 16 CSS pixels).
    ========================================================================= */
 
@@ -22,32 +20,42 @@
 }
 
 :root {
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text",
-    "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Inter leads (the giant words are drawn for it); the standard stack is the tail. */
+  --font-body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --color-background: #ffffff;
-  --color-surface: #f4f4f5;
-  --color-text: #18181b;
-  --color-text-muted: #52525b;
-  --color-border: #e4e4e7;
-  --color-accent: #2f5bd3;
+  --paper: #f6f5f1;
+  --ink: #141414;
+  --ink-soft: #5b5a56;
+  --line: #e2e0d9;
+  --shop: #141414;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --rail: 4.5rem;
+  --bar: 3.5rem;
 
-  /* Code blocks stay dark in both color schemes. */
+  /* Tokens the .markdown block reads. */
+  --color-background: var(--paper);
+  --color-surface: #ecebe5;
+  --color-text: currentColor;
+  --color-text-muted: currentColor;
+  --color-border: color-mix(in srgb, currentColor 22%, transparent);
+  --color-accent: currentColor;
   --color-code-background: #18181b;
   --color-code-text: #f4f4f5;
 
   --content-width: 44rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #111111;
-    --color-surface: #1c1c1f;
-    --color-text: #f4f4f5;
-    --color-text-muted: #a1a1aa;
-    --color-border: #2e2e33;
-    --color-accent: #8aa8ff;
+/* Text on a color: white on dark colors, ink on light ones. */
+.on-color {
+  --on: var(--ink);
+  color: var(--on);
+}
+
+@supports (color: oklch(from red l c h)) {
+  .on-color {
+    --on: oklch(from var(--c) clamp(0, (0.68 - l) * 1000, 1) 0 0);
   }
 }
 
@@ -57,37 +65,53 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-bottom: 7rem;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: var(--color-background);
-  color: var(--color-text);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
-  line-height: 1.6;
+  font-feature-settings: "ss01", "cv11";
+  line-height: 1.5;
+  padding-left: var(--rail);
 }
 
 a {
-  color: var(--color-accent);
+  color: inherit;
 }
 
-img,
-video {
+img {
   max-width: 100%;
   height: auto;
 }
 
-main {
-  flex: 1;
-  width: 100%;
-  max-width: var(--content-width);
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 0.125rem solid currentColor;
+  outline-offset: 0.1875rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* Skip link: hidden until focused */
@@ -96,10 +120,11 @@ main {
   top: -10rem;
   left: 1rem;
   z-index: 100;
-  padding: 0.5rem 1rem;
-  background: var(--color-text);
-  color: var(--color-background);
-  border-radius: 0.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 62rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -107,41 +132,446 @@ main {
   top: 1rem;
 }
 
-/* Home */
-.intro h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+/* ------------------------------------------------------------------ Rail */
+
+.rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  width: var(--rail);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0 1.25rem;
+  background: var(--paper);
+  border-right: 0.0625rem solid var(--line);
 }
 
-.intro p {
-  margin: 0;
+.rail-name {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
   font-size: 1.25rem;
-  color: var(--color-text-muted);
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  max-height: calc(100vh - 8rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 200ms var(--ease);
 }
 
-/* Footer */
-.site-footer {
-  padding: 3rem 1.5rem 2rem;
+.rail-name:hover {
+  color: var(--shop);
+}
+
+.bag-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 62rem;
+  background: #ecebe5;
+  cursor: pointer;
+  transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.bag-button:hover {
+  background: #e2e0d9;
+}
+
+.bag-button:active {
+  transform: scale(0.94);
+}
+
+.bag-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.bag-count {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3125rem;
+  border-radius: 62rem;
+  background: var(--shop);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
   text-align: center;
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
+  transform: scale(0);
+  transition: transform 250ms var(--ease);
+}
+
+.bag-button[data-count] .bag-count {
+  transform: scale(1);
+}
+
+.bag-button.is-popping .bag-count {
+  animation: badge-pop 400ms var(--ease);
+}
+
+@keyframes badge-pop {
+  40% {
+    transform: scale(1.45);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  body {
+    padding-left: 0;
+    padding-top: var(--bar);
+  }
+
+  .rail {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: var(--bar);
+    flex-direction: row;
+    padding: 0 0.75rem 0 1rem;
+    border-right: 0;
+    border-bottom: 0.0625rem solid var(--line);
+  }
+
+  .rail-name {
+    writing-mode: horizontal-tb;
+    transform: none;
+    max-height: none;
+    max-width: calc(100vw - 5rem);
+  }
+}
+
+/* ------------------------------------------------------------------- Bag */
+
+.bag {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(26rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateX(100%);
+  transition: transform 350ms var(--ease), overlay 350ms allow-discrete,
+    display 350ms allow-discrete;
+}
+
+.bag[open] {
+  transform: translateX(0);
+}
+
+@starting-style {
+  .bag[open] {
+    transform: translateX(100%);
+  }
+}
+
+.bag::backdrop {
+  background: rgb(20 20 20 / 0);
+  transition: background-color 350ms var(--ease), overlay 350ms allow-discrete,
+    display 350ms allow-discrete;
+}
+
+.bag[open]::backdrop {
+  background: rgb(20 20 20 / 0.35);
+}
+
+@starting-style {
+  .bag[open]::backdrop {
+    background: rgb(20 20 20 / 0);
+  }
+}
+
+.bag-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.bag-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem 1rem 1.5rem;
+}
+
+.bag-head h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.bag-close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 62rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bag-close:hover {
+  background: #ecebe5;
+}
+
+.bag-close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.bag-empty {
+  margin: 0;
+  padding: 0 1.5rem;
+  color: var(--ink-soft);
+}
+
+.bag-lines {
+  flex: 1;
+  margin: 0;
+  padding: 0 1.5rem;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.bag-line {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-top: 0.0625rem solid var(--line);
+}
+
+.bag-line.is-short {
+  box-shadow: inset 0.25rem 0 0 #c8312b;
+  padding-left: 0.75rem;
+}
+
+.bag-thumb {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.875rem;
+  background: var(--c);
+  overflow: hidden;
+}
+
+.bag-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.375rem;
+}
+
+.bag-line-name {
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.bag-line-option {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.bag-line-total {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.bag-line-controls {
+  grid-column: 2 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bag-remove {
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.bag-foot {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-top: 0.0625rem solid var(--line);
+}
+
+.bag-subtotal {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.bag-subtotal output {
+  font-variant-numeric: tabular-nums;
+}
+
+.bag-note {
+  margin: 0 0 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.bag-error {
+  margin: 0 0 0.75rem;
+  color: #b3261e;
+  font-size: 0.875rem;
+}
+
+.bag-error:empty {
+  display: none;
+}
+
+.bag-checkout {
+  width: 100%;
+  min-height: 3.25rem;
+  border: 0;
+  border-radius: 62rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+}
+
+.bag-checkout:active {
+  transform: scale(0.98);
+}
+
+.bag-checkout[aria-busy="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.bag[data-empty] .bag-foot,
+.bag:not([data-empty]) .bag-empty {
+  display: none;
+}
+
+/* Shared stepper, in the bag and on the product page */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0.0625rem solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 62rem;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+
+.stepper button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.stepper svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.stepper output {
+  min-width: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* ----------------------------------------------------------------- Toast */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 60;
+  padding: 0.875rem 1.25rem;
+  border-radius: 62rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  transform: translateX(-50%);
+  animation: toast-in 400ms var(--ease);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 1rem);
+  }
+}
+
+/* ---------------------------------------------------------------- Footer */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
 }
 
 .site-footer p {
   margin: 0;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .site-footer a {
-  color: var(--color-text);
-  text-decoration: none;
-  transition: color 0.2s ease;
+  color: var(--ink);
+  text-decoration-thickness: 0.0625rem;
+  text-underline-offset: 0.2em;
+  transition: color 200ms var(--ease);
 }
 
 .site-footer a:hover {
-  color: var(--color-accent);
+  color: var(--shop);
 }
+
+/* --------------------------------------------------------- Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
   *,

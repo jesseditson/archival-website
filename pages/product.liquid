@@ -1,4 +1,4 @@
-{% layout 'theme' title: product.name, path: product.path %}
+{% layout 'theme' title: product.name, path: product.path, color: product.color %}
 <h1>{{ product.name | escape }}</h1>
 <ul>
 {% for option in product.option %}

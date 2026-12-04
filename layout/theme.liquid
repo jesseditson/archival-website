@@ -7,6 +7,7 @@
   and optionally:
     noindex: true on utility pages (404, thank-you, search results)
     jsonld:  a captured <script type="application/ld+json"> block
+    color:   the page's own color (a product's), else the shop's
 {%- endcomment -%}
 {%- assign site = objects.site -%}
 {%- assign site_name = site.name -%}
@@ -20,6 +21,10 @@
 {%- if site.og_image != blank -%}
   {%- assign og_image_url = site.og_image.url -%}
 {%- endif -%}
+{%- assign page_color = site.color | default: "#141414" -%}
+{%- if color -%}{%- if color != blank -%}{%- assign page_color = color -%}{%- endif -%}{%- endif -%}
+{%- assign selling = false -%}
+{%- if archival.payments.account -%}{%- assign selling = true -%}{%- endif -%}
 {%- assign words = site_name | split: " " -%}
 {%- assign initials = "" -%}
 {%- if words.size == 1 -%}
@@ -56,8 +61,7 @@
     <meta name="twitter:title" content="{{ page_title | escape }}">
     <meta name="twitter:description" content="{{ site.description | escape }}">
 
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="{{ page_color | escape }}">
 
     {% if site.favicon != blank %}
     <link rel="icon" href="{{ site.favicon.url | escape }}">
@@ -69,14 +73,60 @@
     <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     {% if jsonld %}{{ jsonld }}{% endif %}
+    {%- if selling %}
+    <script src="/_archival/cart.js"></script>
+    {%- endif %}
+    <script type="module" src="/js/shop.js"></script>
   </head>
-  <body>
+  <body data-selling="{{ selling }}" style="--shop: {{ site.color | default: '#141414' | escape }}">
     <a class="skip-link" href="#main">Skip to content</a>
+    <header class="rail">
+      <a class="rail-name" href="/">{{ site_name | escape }}</a>
+      {%- if selling %}
+      <button class="bag-button" type="button" aria-controls="bag" aria-expanded="false" aria-label="Bag">
+        <svg class="bag-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="bag-count" aria-hidden="true">0</span>
+      </button>
+      {%- endif %}
+    </header>
     <main id="main">
       {{ page_content }}
     </main>
     <footer class="site-footer">
+      {%- if site.link.size > 0 %}
+      <ul class="footer-links">
+        {%- for link in site.link %}
+        {%- if link.url != blank %}
+        <li><a href="{{ link.url | escape }}">{{ link.label | default: link.url | escape }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+      {%- endif %}
       <p>&copy; {{ "now" | date: "%Y" }} {{ site_name | escape }}. Powered by <a href="https://archival.dev">Archival</a>.</p>
     </footer>
+    {%- if selling %}
+    <dialog id="bag" class="bag" aria-labelledby="bag-title">
+      <div class="bag-inner">
+        <div class="bag-head">
+          <h2 id="bag-title">Your bag</h2>
+          <button class="bag-close" type="button" aria-label="Close bag">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="bag-empty">Your bag is empty. <a href="/">All products</a></p>
+        <ol class="bag-lines"></ol>
+        <div class="bag-foot">
+          <p class="bag-subtotal"><span>Subtotal</span> <output></output></p>
+          {%- if site.bag_note != blank %}
+          <p class="bag-note">{{ site.bag_note | escape }}</p>
+          {%- endif %}
+          <p class="bag-error" role="alert"></p>
+          <button class="bag-checkout" type="button">Checkout</button>
+        </div>
+      </div>
+    </dialog>
+    {% include 'shop-data' %}
+    {%- endif %}
+    <div class="toast" role="status" hidden></div>
   </body>
 </html>

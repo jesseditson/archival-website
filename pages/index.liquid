@@ -5,10 +5,20 @@
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
+    "@type": "OnlineStore",
     "name": "{{ ld_name }}"
     {%- if site.description != blank -%}, "description": "{{ ld_desc }}"{%- endif -%}
     {%- if site_url != blank -%}, "url": "{{ site_url }}/"{%- endif -%}
+    {%- if site.favicon != blank -%}, "logo": "{{ site.favicon.url | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}"{%- endif -%}
+    , "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "{{ ld_name }}",
+      "itemListElement": [
+        {%- for product in objects.product -%}
+        {"@type": "ListItem", "position": {{ forloop.index }}, "name": "{{ product.name | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}", "url": "{{ site_url }}/{{ product.path }}"}{% unless forloop.last %}, {% endunless %}
+        {%- endfor -%}
+      ]
+    }
   }
 </script>
 {%- endcapture -%}

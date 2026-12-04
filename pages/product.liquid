@@ -26,7 +26,34 @@
   {%- if opt_buyable -%}{%- assign selected = forloop.index -%}{%- break -%}{%- endif -%}
 {%- endfor -%}
 
-{%- layout 'theme' title: product.name, path: product.path, color: product.color -%}
+{%- capture ld_name %}{{ product.name | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}{% endcapture -%}
+{%- capture ld_desc %}{{ product.description | strip_html | strip | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}{% endcapture -%}
+{%- capture ld_offers -%}
+  {%- assign ld_first = true -%}
+  {%- for option in product.option -%}
+    {%- include 'option-state' -%}
+    {%- if opt_buyable -%}
+      {%- unless ld_first %}, {% endunless -%}{%- assign ld_first = false -%}
+      {"@type": "Offer", "name": "{{ option.name | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}", "price": "{% include 'price-number' amount: opt_amount, currency: opt_currency %}", "priceCurrency": "{{ opt_currency | upcase | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}"{% if site_url != blank %}, "url": "{{ site_url }}/{{ product.path }}"{% endif %}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture jsonld -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "{{ ld_name }}"
+    {%- if ld_desc != blank -%}, "description": "{{ ld_desc }}"{%- endif -%}
+    {%- if product.photo != blank -%}, "image": "{{ product.photo.url | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}"{%- endif -%}
+    {%- if site_url != blank -%}, "url": "{{ site_url }}/{{ product.path }}"{%- endif -%}
+    , "brand": {"@type": "Brand", "name": "{{ site.name | replace: '\', '\\' | replace: '"', '\"' | replace: '</', '<\/' | strip_newlines }}"}
+    {%- if ld_offers != blank -%}, "offers": [{{ ld_offers }}]{%- endif %}
+  }
+</script>
+{%- endcapture -%}
+
+{%- layout 'theme' title: product.name, path: product.path, color: product.color, jsonld: jsonld -%}
 <article class="pdp on-color" style="--c: {{ product.color | default: '#141414' | escape }}">
   <div class="pdp-fill" style="view-transition-name: fill-{{ slug }}"></div>
 

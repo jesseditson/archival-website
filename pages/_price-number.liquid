@@ -1,0 +1,11 @@
+{%- comment -%}
+  A provider amount as a plain decimal for structured data ("24.00", "1200").
+  Args: amount, currency.
+{%- endcomment -%}
+{%- assign pn_cur = currency | downcase -%}
+{%- assign pn_key = " " | append: pn_cur | append: " " -%}
+{%- if " bif clp djf gnf jpy kmf krw mga pyg rwf ugx vnd vuv xaf xof xpf " contains pn_key -%}
+{{- amount -}}
+{%- else -%}
+{{- amount | divided_by: 100 }}.{{ amount | modulo: 100 | prepend: "0" | slice: -2, 2 -}}
+{%- endif -%}

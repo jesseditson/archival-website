@@ -1265,6 +1265,66 @@ body:has(.pdp) .site-footer {
   }
 }
 
+/* ------------------------------------------------------------------- 404 */
+
+#not-found {
+  --c: var(--shop);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: calc(100svh - 6rem);
+  padding: 3rem 1.5rem;
+  background: var(--c);
+  text-align: center;
+}
+
+#not-found .not-found-eyebrow {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+#not-found .not-found-code {
+  margin: 0;
+  font-size: clamp(8rem, 30vw, 22rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.1875rem currentColor;
+}
+
+#not-found .not-found-title {
+  margin: 1.5rem 0 0.75rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+#not-found .not-found-description {
+  max-width: 28rem;
+  margin: 0 auto 2rem;
+  opacity: 0.8;
+}
+
+#not-found .not-found-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 0.125rem solid currentColor;
+  border-radius: 62rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+}
+
+#not-found .not-found-cta:hover {
+  background: var(--on);
+  color: var(--c);
+}
+
 /* ---------------------------------------------------------------- Motion */
 
 @media (prefers-reduced-motion: no-preference) {

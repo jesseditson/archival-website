@@ -1,26 +1,19 @@
-{%- comment -%}
-  The editor's from-scratch flow can replace the schema, and archival fails
-  the build on any reference to a field the schema does not define, even
-  inside an `if`. Looping over the object's fields reads them safely.
-{%- endcomment -%}
 {%- assign site = objects.site -%}
-{%- for field in site -%}
-{%- if field.first == "name" and field.last != blank %}# {{ field.last }}
+# {{ site.name }}
+
+{% if site.description != blank %}> {{ site.description }}
 
 {% endif -%}
-{%- if field.first == "description" and field.last != blank %}> {{ field.last }}
+{% if site.intro != blank %}{{ site.intro }}
 
 {% endif -%}
-{%- endfor -%}
+An online shop. Each product has its own page with its options and prices; buying happens through a bag and a checkout page hosted by the shop's payment provider.
+
 ## Pages
 
-- [Home]({{ site_url }}/)
-{% comment %}
-  List every section page, then every kind of content, generated from the
-  objects. For a list type:
+- [Home]({{ site_url }}/): every product in one row
 
-## Posts
+## Products
 
-{% for post in posts %}- [{{ post.title }}]({{ site_url }}/{{ post.path }})
+{% for product in objects.product %}- [{{ product.name }}]({{ site_url }}/{{ product.path }}){% if product.subtitle != blank %}: {{ product.subtitle }}{% endif %}, {% include 'product-price' %}
 {% endfor %}
-{% endcomment %}

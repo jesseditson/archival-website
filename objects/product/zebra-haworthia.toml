@@ -3,7 +3,6 @@ name = "Zebra Haworthia"
 display_word = "Zebra"
 subtitle = "Matte black ceramic pot"
 color = "#ec6a9c"
-cutout = true
 option_label = "Pot"
 description = """
 Stiff, upright leaves banded in white, in a round pot that sits well on a desk.
@@ -15,10 +14,10 @@ Stiff, upright leaves banded in white, in a round pot that sits well on a desk.
 
 [photo]
 display_type = "image"
-filename = "zebra-haworthia.webp"
-sha = "568279e9d805ea9ccb695ff9b3609dff4917d301e4b308644e7353637338e48e"
-mime = "image/webp"
-description = "A zebra haworthia with white-striped leaves in a round matte black pot"
+filename = "zebra-haworthia.jpg"
+sha = "f663a0e2c0bda16cf22a7935006d00e64bfdb232286baa6dfb08e247c58bbcbc"
+mime = "image/jpeg"
+description = "A zebra haworthia with white-striped leaves in a round matte black pot on a wooden table"
 
 [[option]]
 name = "Small"

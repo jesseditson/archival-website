@@ -64,10 +64,10 @@
 
   <div class="pdp-stage">
     <div class="pdp-word-wrap" aria-hidden="true">
-      <p class="pdp-word" style="--longest: {{ longest }}; view-transition-name: name-{{ slug }}">{{ word | escape }}</p>
+      <p class="pdp-word" style="--longest: {{ longest }}; view-transition-name: name-{{ slug }}">{% for part in word_parts %}<span class="pdp-word-part">{{ part | escape }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</p>
     </div>
     {%- if product.photo != blank %}
-    <figure class="pdp-photo" data-cutout="{% if product.cutout %}true{% else %}false{% endif %}">
+    <figure class="pdp-photo">
       <img class="pdp-main" src="{{ product.photo.url | escape }}" alt="{{ product.photo.description | default: product.name | escape }}" fetchpriority="high" style="view-transition-name: photo-{{ slug }}">
     </figure>
     {%- if product.image.size > 0 %}
@@ -81,7 +81,7 @@
     </ul>
     {%- endif %}
     {%- else %}
-    <figure class="pdp-photo" data-cutout="false">
+    <figure class="pdp-photo pdp-photo--empty">
       <span class="pdp-initial" aria-hidden="true" style="view-transition-name: photo-{{ slug }}">{{ product.name | slice: 0, 1 | escape }}</span>
     </figure>
     {%- endif %}

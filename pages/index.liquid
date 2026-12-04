@@ -38,7 +38,7 @@
         <span class="col-fill" style="view-transition-name: fill-{{ slug }}"></span>
         <span class="col-media">
           {%- if product.photo != blank %}
-          <img class="col-photo" src="{{ product.photo.url | escape }}" alt="" loading="{% if forloop.index > 4 %}lazy{% else %}eager{% endif %}" data-cutout="{% if product.cutout %}true{% else %}false{% endif %}" style="view-transition-name: photo-{{ slug }}">
+          <img class="col-photo" src="{{ product.photo.url | escape }}" alt="" loading="{% if forloop.index > 4 %}lazy{% else %}eager{% endif %}" style="view-transition-name: photo-{{ slug }}">
           {%- else %}
           <span class="col-initial" aria-hidden="true" style="view-transition-name: photo-{{ slug }}">{{ product.name | slice: 0, 1 | escape }}</span>
           {%- endif %}

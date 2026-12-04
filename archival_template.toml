@@ -3,11 +3,11 @@ name = "Swatch"
 tagline = "A small online shop where every product gets its own color and a page of its own."
 describe_title = "Tell us about your shop"
 describe_placeholder = "We sell five hand-thrown mugs and a teapot, glazed in small batches in our studio in Asheville."
-describe_files = "Drop product photos, ideally on a plain or transparent background"
+describe_files = "Drop a photo of each product"
 description = """
 Swatch is a shop for someone with a short line of products: a maker, a small label, a studio selling four to twelve things. The home page is a single row of products. Each one has its own color, and hovering it floods its column with that color. Clicking a product grows its column into a full page in the same color, with the product's name set enormous behind the photo, its details arriving one after another, size or edition buttons, a quantity, and an Add to bag button that throws a small copy of the photo into the bag.
 
-Photos with a transparent background float over the color with a soft shadow. Ordinary photos sit in a rounded frame instead, so any product shot works. Each product can have extra photos to switch between.
+Any product photo works: Swatch crops every photo into a tall arch with a soft shadow, so a phone snapshot sits beside a studio shot as one set. Each product can have extra photos to switch between.
 
 Swatch sells through the payment account you connect in the editor (Stripe or Square), with a bag and a checkout page your provider hosts. Prices come from your account. Until an account is connected, the shop shows your own price text and "Coming soon" instead of the bag, so you can build it first and open it when you're ready.
 """
@@ -32,7 +32,7 @@ Each product (objects/product/<slug>.toml):
 - display_word: one or two short words set huge behind the photo, usually the most distinctive word of the name, e.g. "Speckled".
 - subtitle: a short line about material or format, e.g. "Stoneware, 12 oz".
 - color: the product's page color as "#rrggbb". Give every product a different color that suits it; vary them across hue and lightness. Text turns white or black on its own to stay readable.
-- photo is an image: leave it for the owner. cutout (boolean): true only when the photo has a transparent background; false otherwise. Default to false.
+- photo is an image: leave it for the owner. Any photo works; it is cropped to a tall arch, so the product should sit near the middle.
 - was_price: optional struck-through earlier price as text, e.g. "$52". Usually blank.
 - description: markdown, one short paragraph and an optional short list of details or care notes.
 - option_label: what the options are, e.g. "Size", "Pot" or "Edition". Blank when there is only one option.

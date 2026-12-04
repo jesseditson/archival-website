@@ -3,7 +3,6 @@ name = "Haworthia Pair"
 display_word = "Pair"
 subtitle = "Two unglazed clay pots"
 color = "#1f6f6b"
-cutout = true
 was_price = "$52"
 description = """
 Two haworthias that grow at the same easy pace, topped with gravel in breathable clay.
@@ -13,9 +12,9 @@ Clay dries out faster than glazed pots, which these plants like.
 
 [photo]
 display_type = "image"
-filename = "haworthia-pair.webp"
-sha = "f1b1fcea17f718e34249e6509bdd22c566cb9bcfd209dbfca510c109614bffc6"
-mime = "image/webp"
+filename = "haworthia-pair.jpg"
+sha = "c823d3337769d4dc1bbc81e787d6054bb4e752b125567dd6e2c6289c956a32a0"
+mime = "image/jpeg"
 description = "Two haworthias in unglazed terracotta pots, one topped with pale gravel"
 
 [[option]]

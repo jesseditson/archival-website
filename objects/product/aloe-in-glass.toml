@@ -3,7 +3,6 @@ name = "Aloe in Glass"
 display_word = "Aloe"
 subtitle = "Clear glass tumbler"
 color = "#2b4bb5"
-cutout = true
 description = """
 A compact aloe in a clear tumbler, so you can see the soil and know when it is dry.
 
@@ -13,9 +12,9 @@ A compact aloe in a clear tumbler, so you can see the soil and know when it is d
 
 [photo]
 display_type = "image"
-filename = "aloe-in-glass.webp"
-sha = "0ae07ca4b98e9ebd1177bc59a63a212cd1362a9f1e0778a1612c19ad30262d22"
-mime = "image/webp"
+filename = "aloe-in-glass.jpg"
+sha = "9af3a55df392ef6d3c1a6f896eb53758fbc039a07d8e81c89a4ec4b560dbe63d"
+mime = "image/jpeg"
 description = "A small aloe planted in dark soil in a clear glass tumbler"
 
 [[option]]

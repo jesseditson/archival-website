@@ -142,6 +142,33 @@ function initThumbs(): void {
   }
 }
 
+// The giant word is sized from its letter count; a word of unusually wide
+// letters can still overrun, so shrink it until the widest word fits.
+function fitWord(): void {
+  const word = document.querySelector<HTMLElement>(".pdp-word");
+  const wrap = word?.parentElement;
+  if (!word || !wrap) return;
+  const fit = () => {
+    word.style.removeProperty("font-size");
+    const style = getComputedStyle(wrap);
+    const room = wrap.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const widest = Math.max(
+      ...[...word.querySelectorAll<HTMLElement>(".pdp-word-part")].map((part) => part.offsetWidth),
+    );
+    if (widest > room && room > 0) {
+      word.style.fontSize = `${(parseFloat(getComputedStyle(word).fontSize) * room) / widest * 0.98}px`;
+    }
+  };
+  let lastWidth = -1;
+  const refit = () => {
+    if (wrap.clientWidth === lastWidth) return;
+    lastWidth = wrap.clientWidth;
+    fit();
+  };
+  void document.fonts.ready.then(fit);
+  new ResizeObserver(refit).observe(wrap);
+}
+
 function initRow(): void {
   const row = document.querySelector<HTMLElement>(".row");
   const nav = document.querySelector<HTMLElement>(".row-nav");
@@ -352,6 +379,7 @@ function init(): void {
   resyncOption();
   initQuantity();
   initThumbs();
+  fitWord();
   initRow();
   if (new URLSearchParams(location.search).has("checkout")) {
     showToast("Thank you, your order is in.");

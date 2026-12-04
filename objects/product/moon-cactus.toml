@@ -3,7 +3,6 @@ name = "Pink Moon Cactus"
 display_word = "Moon"
 subtitle = "Grafted cactus, white pot"
 color = "#f3e3a0"
-cutout = false
 option_label = "Pot"
 description = """
 A bright grafted cactus, in a pot small enough for any shelf. The set of three comes in mixed colors.

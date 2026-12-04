@@ -3,7 +3,6 @@ name = "Star Aloe"
 display_word = "Star"
 subtitle = "White glazed pot"
 color = "#a9c2a4"
-cutout = false
 option_label = "Pot"
 description = """
 Speckled leaves that fan out in a star, in a glazed pot that holds water a little longer.

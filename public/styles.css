@@ -1369,7 +1369,9 @@ body:has(.pdp) .site-footer {
     animation-delay: calc(min(var(--i, 0), 8) * 60ms);
   }
 
-  :root:active-view-transition .col {
+  /* Set by reveal-init.ts for the page's whole life. A selector that only
+     matches during the transition lets the entrance replay once it ends. */
+  html[data-arrived="transition"] .col {
     animation: none;
   }
 
